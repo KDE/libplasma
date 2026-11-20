@@ -7,6 +7,7 @@
 
 #include <kwindoweffects.h>
 #include <kwindowsystem.h>
+#include <kwindowsystem_version.h>
 
 #include "debug_p.h"
 #include <QGuiApplication>
@@ -129,7 +130,17 @@ void PopupPlasmaWindowPrivate::updateSlideEffect(const QRect &globalPosition)
         slideLocation = KWindowEffects::LeftEdge;
         break;
     }
+#if KWINDOWSYSTEM_VERSION >= QT_VERSION_CHECK(6, 34, 0)
+    // lets the compositor animate the popup out of the item that opens it
+    QWindow *originWindow = m_visualParent ? m_visualParent->window() : nullptr;
+    QRect origin;
+    if (originWindow) {
+        origin = QRectF(m_visualParent->mapToScene(QPointF(0, 0)), m_visualParent->size()).toRect();
+    }
+    KWindowEffects::slideWindow(q, slideLocation, slideOffset, originWindow, origin);
+#else
     KWindowEffects::slideWindow(q, slideLocation, slideOffset);
+#endif
 }
 
 void PopupPlasmaWindowPrivate::updatePosition()

@@ -33,7 +33,7 @@ T.Button {
 
     hoverEnabled: !Kirigami.Settings.tabletMode
 
-    Kirigami.MnemonicData.enabled: control.enabled && control.visible
+    Kirigami.MnemonicData.enabled: control.enabled && control.visible && control.display !== T.AbstractButton.IconOnly
     Kirigami.MnemonicData.controlType: Kirigami.MnemonicData.SecondaryControl
     Kirigami.MnemonicData.label: control.text
 

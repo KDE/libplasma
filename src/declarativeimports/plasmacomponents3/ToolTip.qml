@@ -23,7 +23,8 @@ import org.kde.kirigami as Kirigami
 T.ToolTip {
     id: control
 
-    property alias textFormat: label.textFormat
+    property int textFormat
+    onTextFormatChanged: print("ToolTip::textFormat is deprecated (since 6.9): It is not part of the QtQuick Controls API. ToolTips always use plaintext now.")
 
     x: parent ? Math.round((parent.width - implicitWidth) / 2) : 0
     y: -implicitHeight - 3
@@ -80,6 +81,7 @@ T.ToolTip {
             text: control.text.replace(/&(?=[^\s&])/g, "")
             wrapMode: Text.Wrap
             font: control.font
+            textFormat: Text.PlainText
 
             Kirigami.Theme.colorSet: Kirigami.Theme.Tooltip
             Kirigami.Theme.inherit: false

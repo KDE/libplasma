@@ -10,10 +10,10 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QMutableListIterator>
-#include <QPair>
 #include <QStringBuilder>
 #include <QThread>
 #include <QTimer>
+#include <utility>
 
 #include <KColorScheme>
 #include <KConfigGroup>

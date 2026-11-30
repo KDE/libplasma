@@ -397,6 +397,12 @@ bool ToolTipArea::childMouseEventFilter(QQuickItem *item, QEvent *event)
     if (event->type() == QEvent::MouseButtonPress && m_hideOnClick) {
         hideToolTip();
     }
+    if (event->type() == QEvent::MouseButtonRelease && m_hideOnClick) {
+        // with touch in particular, we may receive press before hoverEnter, so stop the timer
+        // to avoid showing the tooltip after quick tap, but don't hide it so things can do hold
+        // to show tooltip
+        m_showTimer.stop();
+    }
     return QQuickItem::childMouseEventFilter(item, event);
 }
 

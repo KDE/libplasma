@@ -110,6 +110,11 @@ bool ToolTipDialog::event(QEvent *e)
         } else {
             dismiss();
         }
+    } else if (e->type() == QEvent::TouchBegin && !m_interactive && !m_pinOpen) {
+        QTouchEvent *te = static_cast<QTouchEvent *>(e);
+        if (te->touchPointStates() & Qt::TouchPointPressed) {
+            dismiss();
+        }
     }
 
     return PopupPlasmaWindow::event(e);

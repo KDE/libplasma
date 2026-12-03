@@ -5,8 +5,8 @@ description = Plasma Components QML Types
 
 documentationinheaders = true
 
-headerdirs += plasmacomponents3
-sourcedirs += plasmacomponents3
+sourcedirs += .
+headerdirs += .
 
 outputformats = HTML
 

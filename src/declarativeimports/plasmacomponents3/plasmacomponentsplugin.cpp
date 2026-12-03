@@ -13,14 +13,18 @@ void PlasmaComponentsPlugin::registerTypes(const char *uri)
     Q_ASSERT(uri == s_plasmaComponentsUri);
     m_importUri = qgetenv("PLASMA_COMPONENTS_IMPORT_URI");
     if (m_importUri.isEmpty()) {
-        m_importUri = s_plasmaComponentsUri;
+        m_importUri = "org.kde.plasma.components.impl";
     }
-    qmlRegisterModuleImport(uri, QQmlModuleImportModuleAny, m_importUri.data(), QQmlModuleImportLatest, QQmlModuleImportAuto);
+    qmlRegisterModuleImport(uri, QQmlModuleImportModuleAny, m_importUri.constData(), QQmlModuleImportLatest, QQmlModuleImportAuto);
 }
 
 void PlasmaComponentsPlugin::unregisterTypes()
 {
-    qmlUnregisterModuleImport(s_plasmaComponentsUri, QQmlModuleImportModuleAny, m_importUri.data(), QQmlModuleImportLatest, QQmlModuleImportAuto);
+    qmlUnregisterModuleImport(s_plasmaComponentsUri.data(),
+                              QQmlModuleImportModuleAny,
+                              m_importUri.constData(),
+                              QQmlModuleImportLatest,
+                              QQmlModuleImportAuto);
 }
 
 #include "moc_plasmacomponentsplugin.cpp"

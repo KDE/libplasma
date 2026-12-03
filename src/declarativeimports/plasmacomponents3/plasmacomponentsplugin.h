@@ -16,6 +16,6 @@ public:
     void unregisterTypes() override;
 
 private:
-    static constexpr auto s_plasmaComponentsUri = "org.kde.plasma.components";
+    static constexpr QByteArrayView s_plasmaComponentsUri = "org.kde.plasma.components";
     QByteArray m_importUri;
 };

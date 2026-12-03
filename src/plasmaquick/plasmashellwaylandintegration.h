@@ -70,6 +70,15 @@ public:
 
     bool eventFilter(QObject *watched, QEvent *event) override;
 
+Q_SIGNALS:
+    /*!
+     * Emitted when the compositor starts or stops dragging the notification. While \a dragged,
+     * the notification should not time out.
+     *
+     * \since 6.9
+     */
+    void notificationDraggedChanged(bool dragged);
+
 private:
     PlasmaShellWaylandIntegration(QWindow *window);
 

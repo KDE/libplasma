@@ -19,7 +19,7 @@ class PlasmaShellManager : public QWaylandClientExtensionTemplate<PlasmaShellMan
 {
 public:
     PlasmaShellManager()
-        : QWaylandClientExtensionTemplate<PlasmaShellManager>(8)
+        : QWaylandClientExtensionTemplate<PlasmaShellManager>(9)
     {
         initialize();
     }
@@ -28,14 +28,29 @@ public:
 class PlasmaShellSurface : public QtWayland::org_kde_plasma_surface
 {
 public:
-    PlasmaShellSurface(struct ::org_kde_plasma_surface *impl)
+    PlasmaShellSurface(struct ::org_kde_plasma_surface *impl, PlasmaShellWaylandIntegration *integration)
         : QtWayland::org_kde_plasma_surface(impl)
+        , m_integration(integration)
     {
     }
     ~PlasmaShellSurface()
     {
+        if (m_notificationDragged) {
+            Q_EMIT m_integration->notificationDraggedChanged(false);
+        }
         destroy();
     }
+
+protected:
+    void org_kde_plasma_surface_notification_dragged(uint32_t dragged) override
+    {
+        m_notificationDragged = dragged;
+        Q_EMIT m_integration->notificationDraggedChanged(m_notificationDragged);
+    }
+
+private:
+    PlasmaShellWaylandIntegration *const m_integration;
+    bool m_notificationDragged = false;
 };
 
 class WaylandIntegrationSingleton
@@ -108,7 +123,7 @@ void PlasmaShellWaylandIntegrationPrivate::surfaceCreated()
         return;
     }
 
-    m_shellSurface = std::make_unique<PlasmaShellSurface>(s_waylandIntegration->shellManager->get_surface(surface));
+    m_shellSurface = std::make_unique<PlasmaShellSurface>(s_waylandIntegration->shellManager->get_surface(surface), q);
     if (m_shellSurface) {
         if (m_position) {
             m_shellSurface->set_position(m_position->x(), m_position->y());

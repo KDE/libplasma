@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-22 21:05+0000\n"
-"PO-Revision-Date: 2026-11-03 22:23+0300\n"
+"PO-Revision-Date: 2026-11-10 21:06+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.08.2\n"
 
 #: declarativeimports/plasmaextracomponents/qml/BasicPlasmoidHeading.qml:82
 #, kde-format
@@ -49,22 +49,20 @@ msgid "Password"
 msgstr "Parola"
 
 #: declarativeimports/plasmaextracomponents/qml/PasswordField.qml:57
-#, fuzzy, kde-format
-#| msgid "Password"
+#, kde-format
 msgctxt ""
 "@action:button in text field, tooltip/accessible only, displays placeholders "
 "for characters"
 msgid "Hide Password"
-msgstr "Parola"
+msgstr "Parolayı gizle"
 
 #: declarativeimports/plasmaextracomponents/qml/PasswordField.qml:58
-#, fuzzy, kde-format
-#| msgid "Password"
+#, kde-format
 msgctxt ""
 "@action:button in text field, tooltip/accessible only, reveals password "
 "chracters"
 msgid "Show Password"
-msgstr "Parola"
+msgstr "Parolayı göster"
 
 #: declarativeimports/plasmaextracomponents/qml/SearchField.qml:62
 #, kde-format
@@ -284,13 +282,17 @@ msgid "%1 Settings"
 msgstr "%1 Ayarları"
 
 #: plasmaquick/containmentview.cpp:325
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "Critical error: impossible to show panels or desktops"
+#| msgid "There was a problem loading %1. Please check your installation."
 msgctxt "Fatal error message: impossible to show panels or desktops"
 msgid "There was a problem loading %1. Please check your installation."
 msgstr "%1 yüklenirken bir sorun oluştu. Lütfen kurulumunuzu denetleyin."
 
 #: plasmaquick/containmentview.cpp:327
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "Error message dialog title"
+#| msgid "Error Starting Plasma"
 msgid "Error Starting Plasma"
 msgstr "Plasma Başlatılırken Hata"
 
@@ -346,6 +348,19 @@ msgstr "Ayarla: %1"
 #, kde-format
 msgid "Content dropped"
 msgstr "İçerik bırakıldı"
+
+#~ msgctxt "@info"
+#~ msgid ""
+#~ "This widget was built for a different version of Plasma and needs to be "
+#~ "rebuilt. Please contact the widget's author for an updated version.\n"
+#~ "\n"
+#~ "%1"
+#~ msgstr ""
+#~ "Bu araç takımı, Plasma’nın farklı bir sürümü için yapılmış ve yeniden "
+#~ "yapılması gerekiyor. Güncellenmiş bir sürüm için lütfen araç takımının "
+#~ "yazarıyla iletişime geçin.\n"
+#~ "\n"
+#~ "%1"
 
 #~ msgid "Whether or not to create an on-disk cache for the theme."
 #~ msgstr "Tema için disk üzerinde önbellek oluşturulup oluşturulmayacağı."

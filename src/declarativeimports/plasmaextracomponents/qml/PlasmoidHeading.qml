@@ -48,6 +48,13 @@ T.ToolBar {
         const windowBorders = popup.borders;
         let borders = Qt.TopEdge | Qt.BottomEdge;
 
+        console.log("conditions", popup.borders & Qt.LeftEdge, background.Kirigami.ScenePosition.x, Window.contentItem.mapFromItem(background, 0,0), leftInset, Window.window.hasOwnProperty("leftPadding"), Window.window.leftPadding, backgroundMetrics.hasInset)
+        let itm = background
+        while (itm) {
+            console.log(itm, itm.x, itm.Kirigami.ScenePosition.x)
+            itm = itm.parent
+        }
+
         if (windowBorders & Qt.LeftEdge && Math.floor(background.Kirigami.ScenePosition.x) <= 0) {
             borders |= Qt.LeftEdge;
         }

@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: libplasma6\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-22 21:05+0000\n"
-"PO-Revision-Date: 2026-09-28 18:10+0200\n"
+"PO-Revision-Date: 2026-12-04 23:26+0100\n"
 "Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.1\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: declarativeimports/plasmaextracomponents/qml/BasicPlasmoidHeading.qml:82
 #, kde-format
@@ -217,10 +217,10 @@ msgid ""
 "compatible with Plasma %1. Please contact the widget's author for an updated "
 "version."
 msgstr ""
-"Dieses Miniprogramm wurde für eine unbekannte ältere Version von Plasma "
+"Dieses Miniprogramm wurde für eine unbekannte ältere Plasma-Version "
 "geschrieben und ist nicht mit Plasma %1 kompatibel. Bitte nehmen Sie mit dem "
-"Autor des Miniprogramms Kontakt auf und bitten Sie diesen um eine "
-"aktualisierte Version."
+"Autor des Miniprogramms Kontakt auf und bitten Sie ihn um eine aktualisierte "
+"Version."
 
 #: plasmaquick/appletquickitem.cpp:578 plasmaquick/appletquickitem.cpp:585
 #: plasmaquick/appletquickitem.cpp:591
@@ -288,11 +288,13 @@ msgstr "Einstellungen für %1"
 msgctxt "Fatal error message: impossible to show panels or desktops"
 msgid "There was a problem loading %1. Please check your installation."
 msgstr ""
+"Beim Laden von %1 ist ein Problem aufgetreten. Bitte überprüfen Sie Ihre "
+"Installation."
 
 #: plasmaquick/containmentview.cpp:327
 #, kde-format
 msgid "Error Starting Plasma"
-msgstr ""
+msgstr "Fehler beim Starten von Plasma"
 
 #: plasmaquick/plasmoid/containmentitem.cpp:574
 #, kde-format

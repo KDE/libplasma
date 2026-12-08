@@ -1,0 +1,356 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libplasma6\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-22 20:36+0000\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: declarativeimports/plasmaextracomponents/qml/BasicPlasmoidHeading.qml:82
+#, kde-format
+msgid "More actions"
+msgstr "Boşqa amallar"
+
+#: declarativeimports/plasmaextracomponents/qml/ContextualHelpButton.qml:58
+#, kde-format
+msgctxt "@action:button"
+msgid "Show Contextual Help"
+msgstr "Kontekstli yordamni körsatiş"
+
+#: declarativeimports/plasmaextracomponents/qml/ExpandableListItem.qml:587
+#, kde-format
+msgctxt "@action:button"
+msgid "Collapse"
+msgstr "Yiğiş"
+
+#: declarativeimports/plasmaextracomponents/qml/ExpandableListItem.qml:587
+#, kde-format
+msgctxt "@action:button"
+msgid "Expand"
+msgstr "Kengaytiriş"
+
+#: declarativeimports/plasmaextracomponents/qml/PasswordField.qml:50
+#, kde-format
+msgid "Password"
+msgstr "Parol"
+
+#: declarativeimports/plasmaextracomponents/qml/PasswordField.qml:57
+#, kde-format
+msgctxt ""
+"@action:button in text field, tooltip/accessible only, displays placeholders "
+"for characters"
+msgid "Hide Password"
+msgstr "Parolni yaşiriş"
+
+#: declarativeimports/plasmaextracomponents/qml/PasswordField.qml:58
+#, kde-format
+msgctxt ""
+"@action:button in text field, tooltip/accessible only, reveals password "
+"chracters"
+msgid "Show Password"
+msgstr "Parolni körsatiş"
+
+#: declarativeimports/plasmaextracomponents/qml/SearchField.qml:62
+#, kde-format
+msgid "Search…"
+msgstr "Qidiriş…"
+
+#: declarativeimports/plasmaextracomponents/qml/SearchField.qml:64
+#, kde-format
+msgid "Search"
+msgstr "Qidiriş"
+
+#: declarativeimports/plasmaextracomponents/qml/SearchField.qml:75
+#, kde-format
+msgid "Clear search"
+msgstr "Qidiruvni tozalaş"
+
+#: plasma/applet.cpp:299
+#, kde-format
+msgid "Unknown"
+msgstr "Nomaʼlum"
+
+#: plasma/applet.cpp:745
+#, kde-format
+msgid "Activate %1 Widget"
+msgstr "%1 vidjetini faollaştiriş"
+
+#: plasma/containment.cpp:112 plasma/private/applet_p.cpp:98
+#, kde-format
+msgctxt "%1 is the name of the applet"
+msgid "Remove %1"
+msgstr "%1 ni olib taşlaş"
+
+#: plasma/containment.cpp:118 plasma/corona.cpp:314 plasma/corona.cpp:435
+#, kde-format
+msgid "Enter Edit Mode"
+msgstr "Tahrirlaş rejimiga kiriş"
+
+#: plasma/containment.cpp:121 plasma/private/applet_p.cpp:103
+#, kde-format
+msgctxt "%1 is the name of the applet"
+msgid "Configure %1..."
+msgstr "%1 ni sozlaş..."
+
+#: plasma/corona.cpp:263 plasma/corona.cpp:420
+#, kde-format
+msgid "Lock Widgets"
+msgstr "Vidjetlarni qulflaş"
+
+#: plasma/corona.cpp:263
+#, kde-format
+msgid "Unlock Widgets"
+msgstr "Vidjetlarni qulfdan çiqariş"
+
+#: plasma/corona.cpp:312
+#, kde-format
+msgid "Exit Edit Mode"
+msgstr "Tahrirlaş rejimidan çiqiş"
+
+#: plasma/pluginloader.cpp:55
+#, kde-format
+msgctxt "@info"
+msgid ""
+"This widget was built for a different version of Plasma and needs to be "
+"rebuilt. Please contact the widget's author for an updated version.\n"
+"\n"
+"%1"
+msgstr ""
+"Bu vidjet Plasmaʼning boşqa versiyasi uçun yiğilgan va qayta yiğilişi kerak. "
+"Yangilangan versiya uçun vidjet muallifi bilan boğlaning.\n"
+"\n"
+"%1"
+
+#: plasma/pluginloader.cpp:157
+#, kde-format
+msgid "Could not find requested component: %1"
+msgstr "Söralgan komponent topilmadi: %1"
+
+#: plasma/private/applet_p.cpp:116
+#, kde-format
+msgid "Show Alternatives..."
+msgstr "Muqobillarni körsatiş..."
+
+#: plasma/private/applet_p.cpp:234
+#, kde-format
+msgid "Widget Removed"
+msgstr "Vidjet olib taşlandi"
+
+#: plasma/private/applet_p.cpp:235
+#, kde-format
+msgid "The widget \"%1\" has been removed."
+msgstr "\"%1\" vidjeti olib taşlandi."
+
+#: plasma/private/applet_p.cpp:239
+#, kde-format
+msgid "Panel Removed"
+msgstr "Panel olib taşlandi"
+
+#: plasma/private/applet_p.cpp:240
+#, kde-format
+msgid "A panel has been removed."
+msgstr "Panel olib taşlandi."
+
+#: plasma/private/applet_p.cpp:243
+#, kde-format
+msgid "Desktop Removed"
+msgstr "Iş stoli olib taşlandi"
+
+#: plasma/private/applet_p.cpp:244
+#, kde-format
+msgid "A desktop has been removed."
+msgstr "Iş stoli olib taşlandi."
+
+#: plasma/private/applet_p.cpp:247
+#, kde-format
+msgid "Undo"
+msgstr "Bekor qiliş"
+
+#: plasma/private/applet_p.cpp:317
+#, kde-format
+msgid "Widget Settings"
+msgstr "Vidjet sozlamalari"
+
+#: plasma/private/applet_p.cpp:323
+#, kde-format
+msgid "Remove this Widget"
+msgstr "Uşbu vidjetni olib taşlaş"
+
+#: plasma/private/containment_p.cpp:54
+#, kde-format
+msgid "Remove this Panel"
+msgstr "Uşbu panelni olib taşlaş"
+
+#: plasma/private/containment_p.cpp:56
+#, kde-format
+msgid "Remove this Activity"
+msgstr "Uşbu faoliyatni olib taşlaş"
+
+#: plasma/private/containment_p.cpp:61
+#, kde-format
+msgid "Activity Settings"
+msgstr "Faoliyat sozlamalari"
+
+#: plasma/private/containment_p.cpp:73
+#, kde-format
+msgid "Add or Manage Widgets…"
+msgstr "Vidjetlar qöşiş yoki boşqariş…"
+
+#: plasmaquick/appletquickitem.cpp:548
+#, kde-format
+msgid "The root item of %1 must be of type ContainmentItem"
+msgstr "%1 ning ildiz elementi ContainmentItem turida bölişi kerak"
+
+#: plasmaquick/appletquickitem.cpp:553
+#, kde-format
+msgid "The root item of %1 must be of type PlasmoidItem"
+msgstr "%1 ning ildiz elementi PlasmoidItem turida bölişi kerak"
+
+#: plasmaquick/appletquickitem.cpp:561
+#, kde-format
+msgid "Unknown Applet"
+msgstr "Nomaʼlum aplet"
+
+#: plasmaquick/appletquickitem.cpp:575
+#, kde-format
+msgid ""
+"This widget was written for an unknown older version of Plasma and is not "
+"compatible with Plasma %1. Please contact the widget's author for an updated "
+"version."
+msgstr ""
+"Uşbu vidjet Plasmaning nomaʼlum eski versiyasi uçun yozilgan va Plasma %1 "
+"bilan mos kelmaydi. Yangilangan versiya uçun vidjet muallifi bilan boğlaning."
+
+#: plasmaquick/appletquickitem.cpp:578 plasmaquick/appletquickitem.cpp:585
+#: plasmaquick/appletquickitem.cpp:591
+#, kde-format
+msgid "%1 is not compatible with Plasma %2"
+msgstr "%1 Plasma %2 bilan mos kelmaydi"
+
+#: plasmaquick/appletquickitem.cpp:582
+#, kde-format
+msgid ""
+"This widget was written for Plasma %1 and is not compatible with Plasma %2. "
+"Please contact the widget's author for an updated version."
+msgstr ""
+"Uşbu vidjet Plasma %1 uçun yozilgan va Plasma %2 bilan mos kelmaydi. "
+"Yangilangan versiya uçun vidjet muallifi bilan boğlaning."
+
+#: plasmaquick/appletquickitem.cpp:588
+#, kde-format
+msgid ""
+"This widget was written for Plasma %1 and is not compatible with Plasma %2. "
+"Please update Plasma in order to use the widget."
+msgstr ""
+"Uşbu vidjet Plasma %1 uçun yozilgan va Plasma %2 bilan mos kelmaydi. "
+"Vidjetdan foydalaniş uçun Plasmani yangilang."
+
+#: plasmaquick/appletquickitem.cpp:597 plasmaquick/appletquickitem.cpp:620
+#, kde-format
+msgid "Sorry! There was an error loading %1."
+msgstr "Keçirasiz! %1 ni yuklaşda xatolik yuz berdi."
+
+#: plasmaquick/appletquickitem.cpp:614
+#, kde-format
+msgid "Error loading QML file: %1 %2"
+msgstr "QML faylini yuklaşda xatolik: %1 %2"
+
+#: plasmaquick/appletquickitem.cpp:618
+#, kde-format
+msgid "Error loading Applet: package %1 does not exist."
+msgstr "Apletni yuklaşda xatolik: %1 paketi mavjud emas."
+
+#: plasmaquick/appletquickitem.cpp:623
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Error loading Applet: package format is invalid (does not contain any "
+"metadata)."
+msgstr ""
+"Apletni yuklaşda xatolik: paket formati notöğri (heç qanday metamaʼlumot "
+"yöq)."
+
+#: plasmaquick/configview.cpp:194
+#, kde-format
+msgid "%1 — %2 Settings"
+msgstr "%1 — %2 sozlamalari"
+
+#: plasmaquick/configview.cpp:195
+#, kde-format
+msgid "%1 Settings"
+msgstr "%1 sozlamalari"
+
+#: plasmaquick/containmentview.cpp:325
+#, kde-format
+msgctxt "Critical error: impossible to show panels or desktops"
+msgid "There was a problem loading %1. Please check your installation."
+msgstr "%1 ni yuklaşda muammo yuz berdi. Iltimos, örnatilişni tekşiring."
+
+#: plasmaquick/containmentview.cpp:327
+#, kde-format
+msgctxt "Error message dialog title"
+msgid "Error Starting Plasma"
+msgstr "Plasmaʼni işga tuşirişda xatolik"
+
+#: plasmaquick/plasmoid/containmentitem.cpp:574
+#, kde-format
+msgid "Plasma Package"
+msgstr "Plasma paketi"
+
+#: plasmaquick/plasmoid/containmentitem.cpp:578
+#, kde-format
+msgid "Install"
+msgstr "Örnatiş"
+
+#: plasmaquick/plasmoid/containmentitem.cpp:589
+#, kde-format
+msgid "Package Installation Failed"
+msgstr "Paketni örnatiş amalga oşmadi"
+
+#: plasmaquick/plasmoid/containmentitem.cpp:605
+#, kde-format
+msgid "The package you just dropped is invalid."
+msgstr "Siz taşlagan paket yaroqsiz."
+
+#: plasmaquick/plasmoid/containmentitem.cpp:614
+#, kde-format
+msgid "Widgets"
+msgstr "Vidjetlar"
+
+#: plasmaquick/plasmoid/containmentitem.cpp:619
+#, kde-format
+msgctxt "Add widget"
+msgid "Add %1"
+msgstr "%1 ni qöşiş"
+
+#: plasmaquick/plasmoid/containmentitem.cpp:633
+#, kde-format
+msgctxt "Add icon widget"
+msgid "Add Icon"
+msgstr "Belgi qöşiş"
+
+#: plasmaquick/plasmoid/containmentitem.cpp:645
+#, kde-format
+msgid "Wallpaper"
+msgstr "Fon rasmi"
+
+#: plasmaquick/plasmoid/containmentitem.cpp:655
+#, kde-format
+msgctxt "Set wallpaper"
+msgid "Set %1"
+msgstr "%1 ni örnatiş"
+
+#: plasmaquick/plasmoid/dropmenu.cpp:29
+#, kde-format
+msgid "Content dropped"
+msgstr "Tarkib taşlandi"

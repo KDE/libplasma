@@ -53,6 +53,7 @@
                 "Name[tr]": "KDE Görsel Tasarım Grubu",
                 "Name[ug]": "KDE كۆرۈنۈشچان لايىھە گۇرۇپپىسى",
                 "Name[uk]": "Група з візуального дизайну KDE",
+                "Name[uz]": "KDE Vizual Dizayn Guruhi",
                 "Name[vi]": "Đội Thiết kế Trực quan KDE",
                 "Name[zh_CN]": "KDE 视觉设计团队",
                 "Name[zh_TW]": "KDE VDG 視覺設計組"
@@ -110,6 +111,7 @@
         "Description[tr]": "KDE VDG’den Esinti Açık",
         "Description[ug]": "KDE VDG لايىھەلىگەن مەيىن شامال يورۇق",
         "Description[uk]": "Світла Breeze, автори — KDE VDG",
+        "Description[uz]": "KDE VDG tomonidan yaratilgan Yoruğ Breeze",
         "Description[vi]": "Breeze Sáng, do KDE VDG",
         "Description[zh_CN]": "Breeze 微风浅色主题，由 KDE VDG (视觉设计团队) 设计制作",
         "Description[zh_TW]": "由 KDE VDG 製作的 Breeze Light",
@@ -167,6 +169,7 @@
         "Name[tr]": "Esinti Açık",
         "Name[ug]": "مەيىن شامال يورۇق",
         "Name[uk]": "Світла Breeze",
+        "Name[uz]": "Yoruğ Breeze (Breeze kun)",
         "Name[vi]": "Breeze Sáng",
         "Name[zh_CN]": "Breeze 微风浅色",
         "Name[zh_TW]": "Breeze Light",

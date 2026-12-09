@@ -942,13 +942,13 @@ void ContainmentItem::keyPressEvent(QKeyEvent *event)
     }
 
     if (event->key() == Qt::Key_Menu) {
-        QPointF localPos;
+        QPointF localPos(width() / 2, height() / 2);
         auto focusedItem = window()->activeFocusItem();
         if (focusedItem) {
-            localPos = focusedItem->mapToItem(this, QPointF(0, 0));
+            localPos = focusedItem->mapToItem(this, QPointF(focusedItem->width() / 2, focusedItem->height() / 2));
         }
 
-        QMouseEvent me(QEvent::MouseButtonRelease, localPos, QPointF(), Qt::RightButton, Qt::RightButton, event->modifiers());
+        QMouseEvent me(QEvent::MouseButtonRelease, localPos, mapToGlobal(localPos), Qt::RightButton, Qt::RightButton, event->modifiers());
         mousePressEvent(&me);
         event->accept();
     }

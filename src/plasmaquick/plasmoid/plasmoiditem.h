@@ -88,6 +88,12 @@ class PLASMAQUICK_EXPORT PlasmoidItem : public PlasmaQuick::AppletQuickItem
     Q_PROPERTY(QRect screenGeometry READ screenGeometry NOTIFY screenGeometryChanged)
 
     /*!
+     * The item of the applet's containment that this item is in. A containment shown in more
+     * than one view, like a panel shown on all screens, has an item in each.
+     */
+    Q_PROPERTY(PlasmaQuick::AppletQuickItem *containmentItem READ containmentItem CONSTANT)
+
+    /*!
      * \qmlproperty bool PlasmoidItem::hideOnWindowDeactivate
      * Whether the dialog should be hidden when the dialog loses focus.
      *
@@ -141,6 +147,7 @@ public:
 
     int screen() const;
     QRect screenGeometry() const;
+    PlasmaQuick::AppletQuickItem *containmentItem() const;
 
 Q_SIGNALS:
     /*!

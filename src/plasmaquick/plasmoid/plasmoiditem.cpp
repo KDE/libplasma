@@ -7,12 +7,14 @@
 
 #include "plasmoiditem.h"
 #include "appletcontext_p.h"
+#include "appletquickitem_p.h"
 
 #include <QAction>
 #include <QActionGroup>
 #include <QDir>
 #include <QFile>
 #include <QIcon>
+#include <QScreen>
 #include <QTimer>
 
 #include <KConfigLoader>
@@ -68,6 +70,17 @@ void PlasmoidItem::init()
 
         connect(applet->containment()->corona(), &Plasma::Corona::availableScreenRegionChanged, this, &ContainmentItem::availableScreenRegionChanged);
         connect(applet->containment()->corona(), &Plasma::Corona::availableScreenRectChanged, this, &ContainmentItem::availableScreenRectChanged);
+
+        // An item of an additional view is on that view's screen
+        if (QWindow *view = this->view()) {
+            connect(view, &QWindow::screenChanged, this, &PlasmoidItem::screenChanged);
+            connect(view, &QWindow::screenChanged, this, &PlasmoidItem::screenGeometryChanged);
+            connect(applet->containment()->corona(), &Plasma::Corona::screenGeometryChanged, this, [this](uint id) {
+                if (int(id) == screen()) {
+                    Q_EMIT screenGeometryChanged();
+                }
+            });
+        }
     }
 
     connect(this, &PlasmoidItem::expandedChanged, this, [this](bool expanded) {
@@ -229,6 +242,15 @@ void PlasmoidItem::setToolTipItem(QQuickItem *toolTipItem)
 int PlasmoidItem::screen() const
 {
     if (Plasma::Containment *c = applet()->containment()) {
+        // An item of an additional view is on that view's screen
+        if (QWindow *view = this->view()) {
+            for (uint id = 0; view->screen() && id < c->corona()->numScreens(); ++id) {
+                if (c->corona()->screenGeometry(id) == view->screen()->geometry()) {
+                    return id;
+                }
+            }
+            return -1;
+        }
         return c->screen();
     }
 
@@ -240,7 +262,16 @@ QRect PlasmoidItem::screenGeometry() const
         return QRect();
     }
 
+    if (QWindow *view = this->view()) {
+        return view->screen() ? view->screen()->geometry() : QRect();
+    }
+
     return applet()->containment()->screenGeometry().toRect();
+}
+
+PlasmaQuick::AppletQuickItem *PlasmoidItem::containmentItem() const
+{
+    return applet() ? PlasmaQuick::AppletQuickItemPrivate::existingItem(applet()->containment(), view()) : nullptr;
 }
 
 QVariantList PlasmoidItem::availableScreenRegion() const
@@ -387,7 +418,7 @@ bool PlasmoidItem::eventFilter(QObject *watched, QEvent *event)
                 return false;
             }
 
-            ContainmentItem *ci = qobject_cast<ContainmentItem *>(AppletQuickItem::itemForApplet(c));
+            ContainmentItem *ci = qobject_cast<ContainmentItem *>(containmentItem());
 
             if (!ci) {
                 return false;

@@ -17,11 +17,14 @@
 class KConfigLoader;
 class KConfigPropertyMap;
 
-class ContainmentItem;
-
 namespace Plasma
 {
 class Containment;
+}
+
+namespace PlasmaQuick
+{
+class ConfigViewPrivate;
 }
 
 /*!
@@ -84,11 +87,6 @@ public:
      */
     static QList<KPluginMetaData> listWallpaperMetadataForMimetype(const QString &mimetype, const QString &formFactor = QString());
 
-    /*
-     * Instantiate the WallpaperItem for a given containment, using the proper plugin
-     */
-    static WallpaperItem *loadWallpaper(ContainmentItem *ContainmentItem);
-
     KPluginMetaData metadata() const;
 
     QString pluginName() const;
@@ -123,6 +121,12 @@ Q_SIGNALS:
     void openUrlRequested(const QUrl &url);
 
 private:
+    /*!
+     * Create a wallpaper object exposing only its configuration for a config dialog.
+     * This does not load or display the wallpaper QML.
+     */
+    static WallpaperItem *createConfiguration(Plasma::Containment *containment, QObject *parent);
+
     static void contextualActions_append(QQmlListProperty<QAction> *prop, QAction *action);
     static qsizetype contextualActions_count(QQmlListProperty<QAction> *prop);
     static QAction *contextualActions_at(QQmlListProperty<QAction> *prop, qsizetype idx);
@@ -138,6 +142,8 @@ private:
     bool m_loading = false;
     std::optional<QColor> m_accentColor;
     std::shared_ptr<QQmlEngine> m_engine;
+
+    friend class PlasmaQuick::ConfigViewPrivate;
 };
 
 #endif

@@ -38,12 +38,13 @@ class PLASMAQUICK_EXPORT ContainmentItem : public PlasmoidItem
 
     /*!
      * \qmlproperty WallpaperItem ContainmentItem::wallpaper
+     * \deprecated This property always returns \c null. Wallpaper rendering is handled by plasma-wallpaper.
      */
     Q_PROPERTY(WallpaperItem *wallpaper READ wallpaperItem NOTIFY wallpaperItemChanged)
 
     /*!
      * \qmlproperty bool ContainmentItem::loading
-     * True if the UI is still loading, for instance a desktop which doesn't have its wallpaper yet
+     * \deprecated This property always returns \c false. Wallpaper loading is handled by plasma-wallpaper.
      */
     Q_PROPERTY(bool loading READ isLoading NOTIFY isLoadingChanged)
 
@@ -60,7 +61,7 @@ public:
 
     inline WallpaperItem *wallpaperItem() const
     {
-        return m_wallpaperItem;
+        return nullptr;
     }
 
     // For QML use
@@ -120,7 +121,6 @@ public:
 
 protected:
     void init() override;
-    void loadWallpaper();
     void mousePressEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
     void wheelEvent(QWheelEvent *event) override;
@@ -152,9 +152,7 @@ private:
     void appletRemovedForward(Plasma::Applet *applet);
     void clearDataForMimeJob(KIO::Job *job);
     void setAppletArgs(Plasma::Applet *applet, const QString &mimetype, const QVariant &data);
-    void deleteWallpaperItem();
 
-    WallpaperItem *m_wallpaperItem = nullptr;
     QList<QObject *> m_plasmoidItems;
     QPointer<Plasma::Containment> m_containment;
     std::unique_ptr<QMenu> m_contextMenu; // QTBUG-122409: Keep the context menu so menu actions will keep their accessible interfaces valid

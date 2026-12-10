@@ -7,21 +7,15 @@
 #include "wallpaperitem.h"
 #include "appletcontext_p.h"
 
-#include "containmentitem.h"
 #include "plasmaquick.h"
 
 #include <KConfigLoader>
 #include <KConfigPropertyMap>
-#include <KDesktopFile>
-#include <KLocalizedQmlContext>
-#include <KLocalizedString>
 
 #include <QDebug>
 #include <QFile>
 #include <QLoggingCategory>
 #include <QQmlContext>
-#include <QQmlExpression>
-#include <QQmlProperty>
 
 #include <Plasma/Corona>
 #include <Plasma/PluginLoader>
@@ -106,83 +100,39 @@ void WallpaperItem::requestOpenUrl(const QUrl &url)
     Q_EMIT openUrlRequested(url);
 }
 
-WallpaperItem *WallpaperItem::loadWallpaper(ContainmentItem *containmentItem)
+WallpaperItem *WallpaperItem::createConfiguration(Plasma::Containment *containment, QObject *parent)
 {
-    if (containmentItem->containment()->wallpaperPlugin().isEmpty()) {
+    if (!containment || containment->wallpaperPlugin().isEmpty()) {
         return nullptr;
     }
+
+    const QString pluginName = containment->wallpaperPlugin();
     KPackage::Package pkg = KPackage::PackageLoader::self()->loadPackage(QStringLiteral("Plasma/Wallpaper"));
-    pkg.setPath(containmentItem->containment()->wallpaperPlugin());
+    pkg.setPath(pluginName);
     if (!pkg.isValid()) {
-        qCWarning(LOG_PLASMAQUICK) << "Error loading the wallpaper, no valid package loaded";
+        qCWarning(LOG_PLASMAQUICK) << "Error loading wallpaper configuration, no valid package loaded";
         return nullptr;
     }
 
-    auto engine = PlasmaQuick::globalEngine();
-    QQmlComponent component(engine.get(), pkg.fileUrl("mainscript"));
+    auto wallpaper = new WallpaperItem;
+    wallpaper->setParent(parent);
+    wallpaper->m_wallpaperPlugin = pluginName;
+    wallpaper->m_metadata = pkg.metadata();
 
-    auto context = new QQmlContext(engine.get(), containmentItem->containment());
-
-    auto i18nContext = new KLocalizedQmlContext(context);
-    context->setContextObject(i18nContext);
-    QQmlEngine::setContextForObject(i18nContext, context);
-
-    const QString rootPath = pkg.metadata().value(u"X-Plasma-RootPath");
-    if (!rootPath.isEmpty()) {
-        i18nContext->setTranslationDomain(QLatin1String("plasma_wallpaper_") + rootPath);
-    } else {
-        i18nContext->setTranslationDomain(QLatin1String("plasma_wallpaper_") + pkg.metadata().pluginId());
-    }
-
-    const QString localePath = pkg.filePath("translations");
-    if (!localePath.isEmpty()) {
-        KLocalizedString::addDomainLocaleDir(i18nContext->translationDomain().toLatin1(), localePath);
-    }
-
-    auto obj = component.beginCreate(context);
-    WallpaperItem *wallpaper = qobject_cast<WallpaperItem *>(obj);
-    if (!wallpaper) {
-        if (component.isError()) {
-            qCWarning(LOG_PLASMAQUICK) << "Error loading the wallpaper" << component.errors();
-        } else if (obj) {
-            qCWarning(LOG_PLASMAQUICK) << "Root item of wallpaper" << containmentItem->containment()->wallpaperPlugin()
-                                       << "not a WallpaperItem instance, instead is" << obj;
-        }
-        component.completeCreate();
-        delete obj;
-        return nullptr;
-    }
-
-    if (!qEnvironmentVariableIntValue("PLASMA_NO_CONTEXTPROPERTIES")) {
-        context->setContextProperty(QStringLiteral("wallpaper"), wallpaper);
-    }
-
-    // FIXME: do we need "mainconfigxml" in wallpaper packagestructures?
     const QString xmlPath = pkg.filePath("config", QStringLiteral("main.xml"));
-
-    KConfigGroup cfg = containmentItem->containment()->config();
+    KConfigGroup cfg = containment->config();
     cfg = KConfigGroup(&cfg, QStringLiteral("Wallpaper"));
-    cfg = KConfigGroup(&cfg, containmentItem->containment()->wallpaperPlugin());
+    cfg = KConfigGroup(&cfg, pluginName);
 
-    KConfigLoader *m_configLoader;
+    KConfigLoader *configLoader;
     if (xmlPath.isEmpty()) {
-        m_configLoader = new KConfigLoader(cfg, nullptr, wallpaper);
+        configLoader = new KConfigLoader(cfg, nullptr, wallpaper);
     } else {
         QFile file(xmlPath);
-        m_configLoader = new KConfigLoader(cfg, &file, wallpaper);
+        configLoader = new KConfigLoader(cfg, &file, wallpaper);
     }
 
-    auto config = new KConfigPropertyMap(m_configLoader, wallpaper);
-
-    // initialize with our size to avoid as much resize events as possible
-    QVariantMap props;
-    props[QStringLiteral("parent")] = QVariant::fromValue(containmentItem);
-    props[QStringLiteral("width")] = containmentItem->width();
-    props[QStringLiteral("height")] = containmentItem->height();
-    props[QStringLiteral("configuration")] = QVariant::fromValue(config);
-    props[QStringLiteral("pluginName")] = containmentItem->containment()->wallpaperPlugin();
-    component.setInitialProperties(obj, props);
-    component.completeCreate();
+    wallpaper->setConfiguration(new KConfigPropertyMap(configLoader, wallpaper));
     return wallpaper;
 }
 

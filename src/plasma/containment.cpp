@@ -559,7 +559,7 @@ void Containment::setWallpaperPlugin(const QString &pluginName)
         d->wallpaperPlugin = pluginName;
 
         KConfigGroup cfg = config();
-        cfg.writeEntry("wallpaperplugin", d->wallpaperPlugin);
+        cfg.writeEntry("wallpaperplugin", d->wallpaperPlugin, KConfig::Notify);
         Q_EMIT configNeedsSaving();
         Q_EMIT wallpaperPluginChanged();
     }

@@ -13,6 +13,7 @@
 #include "configmodel.h"
 #include "corona.h"
 #include "debug_p.h"
+#include "plasmoid/wallpaperitem.h"
 
 #include <QDebug>
 #include <QDir>
@@ -26,6 +27,7 @@
 #include <KLocalizedQmlContext>
 #include <KLocalizedString>
 #include <KPackage/Package>
+#include <Plasma/Containment>
 
 // Unfortunately QWINDOWSIZE_MAX is not exported
 #define DIALOGSIZE_MAX ((1 << 24) - 1)
@@ -114,6 +116,12 @@ void ConfigViewPrivate::init()
     if (!qEnvironmentVariableIntValue("PLASMA_NO_CONTEXTPROPERTIES")) {
         rootContext->setContextProperties({QQmlContext::PropertyPair{QStringLiteral("plasmoid"), QVariant::fromValue(applet.data())},
                                            QQmlContext::PropertyPair{QStringLiteral("configDialog"), QVariant::fromValue(q)}});
+
+        if (auto containment = qobject_cast<Plasma::Containment *>(applet.data())) {
+            if (auto wallpaper = WallpaperItem::createConfiguration(containment, q)) {
+                rootContext->setContextProperty(QStringLiteral("wallpaper"), QVariant::fromValue(wallpaper));
+            }
+        }
     }
 
     // config model local of the applet

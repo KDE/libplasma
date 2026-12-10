@@ -666,11 +666,8 @@ AppletQuickItem *AppletQuickItem::itemForApplet(Plasma::Applet *applet)
     AppletQuickItemPrivate::s_itemsForApplet[applet] = item;
     component.completeCreate();
 
-    // A normal applet has UI ready as soon as is loaded, a containment, only when also the wallpaper is loaded
-    if (!pc || !pc->isContainment() || pc->containmentType() == Plasma::Containment::CustomEmbedded) {
-        applet->updateConstraints(Plasma::Applet::UiReadyConstraint);
-        applet->flushPendingConstraintsEvents();
-    }
+    applet->updateConstraints(Plasma::Applet::UiReadyConstraint);
+    applet->flushPendingConstraintsEvents();
 
     item->setProperty("_plasma_applet", QVariant::fromValue(applet));
     item->d->applet = applet;

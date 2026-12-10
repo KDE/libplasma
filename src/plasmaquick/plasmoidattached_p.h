@@ -224,6 +224,7 @@ public:
  */
 /*!
  * \qmlattachedproperty QObject Containment::wallpaperGraphicsObject
+ * \deprecated This property is no longer populated. Wallpaper rendering is handled by plasma-wallpaper.
  */
 /*!
  * \qmlattachedproperty bool Containment::isUiReady

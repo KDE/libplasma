@@ -92,6 +92,7 @@ class PLASMA_EXPORT Containment : public Applet
 
     /*!
      * \property Plasma::Containment::wallpaperGraphicsObject
+     * \deprecated This property is no longer populated. Wallpaper rendering is handled by plasma-wallpaper.
      */
     Q_PROPERTY(QObject *wallpaperGraphicsObject READ wallpaperGraphicsObject WRITE setWallpaperGraphicsObject NOTIFY wallpaperGraphicsObjectChanged)
 
@@ -446,7 +447,7 @@ Q_SIGNALS:
     void screenGeometryChanged(const QRectF &rect);
 
     /*!
-     * Emitted when the root wallpaper item has changed
+     * \deprecated The wallpaper graphics object is no longer populated.
      */
     void wallpaperGraphicsObjectChanged();
 

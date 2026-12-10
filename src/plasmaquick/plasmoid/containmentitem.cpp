@@ -16,6 +16,8 @@
 
 #include <QApplication>
 #include <QClipboard>
+#include <QDBusConnection>
+#include <QDBusMessage>
 #include <QMimeData>
 #include <QQmlContext>
 #include <QQmlExpression>
@@ -46,9 +48,10 @@
 #include <KPackage/PackageJob>
 #include <KPackage/PackageLoader>
 
+using namespace Qt::StringLiterals;
+
 ContainmentItem::ContainmentItem(QQuickItem *parent)
     : PlasmoidItem(parent)
-    , m_wallpaperItem(nullptr)
     , m_wheelDelta(0)
 {
     setAcceptedMouseButtons(Qt::AllButtons);
@@ -119,8 +122,6 @@ void ContainmentItem::init()
             }
         }
     }
-
-    connect(m_containment.data(), &Plasma::Containment::wallpaperPluginChanged, this, &ContainmentItem::loadWallpaper);
 
     connect(m_containment, &Plasma::Containment::internalActionsChanged, this, &ContainmentItem::actionsChanged);
     connect(m_containment, &Plasma::Containment::contextualActionsChanged, this, &ContainmentItem::actionsChanged);
@@ -671,11 +672,27 @@ void ContainmentItem::mimeTypeRetrieved(KIO::Job *job, const QString &mimetype)
                         // Change wallpaper plugin if it's not the current one
                         if (containment()->wallpaperPlugin() != info.pluginId()) {
                             containment()->setWallpaperPlugin(info.pluginId());
+                            // plasma-wallpaper needs to pick up the new config asap.
+                            containment()->config().syncNow();
+
+                            QDBusMessage message = QDBusMessage::createMethodCall(u"org.kde.plasma.wallpaper"_s,
+                                                                                  u"/org/kde/plasma/wallpaper"_s,
+                                                                                  u"org.kde.plasma.wallpaper"_s,
+                                                                                  u"ReloadConfiguration"_s);
+                            QDBusConnection::sessionBus().call(message, QDBus::NoBlock);
                         }
 
                         // set wallpapery stuff
-                        if (m_wallpaperItem && url.isValid()) {
-                            m_wallpaperItem->requestOpenUrl(url);
+                        if (QScreen *screen = window()->screen()) {
+                            QString objectPath = screen->name();
+                            objectPath.replace('-'_L1, '_'_L1);
+                            objectPath.prepend(u"/org/kde/plasma/wallpaper/views/"_s);
+                            QDBusMessage message = QDBusMessage::createMethodCall(u"org.kde.plasma.wallpaper"_s,
+                                                                                  objectPath,
+                                                                                  u"org.kde.plasma.wallpaper.View"_s,
+                                                                                  u"RequestOpenUrl"_s);
+                            message.setArguments({url.toString(), QVariantMap()});
+                            QDBusConnection::sessionBus().call(message, QDBus::NoBlock);
                         }
                     });
                 }
@@ -733,58 +750,6 @@ void ContainmentItem::appletRemovedForward(Plasma::Applet *applet)
             appletGraphicObject->m_positionBeforeRemoval = appletGraphicObject->mapToItem(this, QPointF());
         }
     }
-}
-
-void ContainmentItem::loadWallpaper()
-{
-    if (!m_containment->isContainment()) {
-        return;
-    }
-
-    if (m_containment->containmentType() != Plasma::Containment::Type::Desktop && m_containment->containmentType() != Plasma::Containment::Type::Custom) {
-        if (!isLoading()) {
-            applet()->updateConstraints(Plasma::Applet::UiReadyConstraint);
-        }
-        return;
-    }
-
-    auto *oldWallpaper = m_wallpaperItem;
-
-    if (!m_containment->wallpaperPlugin().isEmpty()) {
-        m_wallpaperItem = WallpaperItem::loadWallpaper(this);
-    }
-
-    if (m_wallpaperItem) {
-        m_wallpaperItem->setZ(-1000);
-        // Qml seems happier if the parent gets set in this way
-        m_wallpaperItem->setProperty("parent", QVariant::fromValue(this));
-
-        if (isLoading()) {
-            connect(
-                m_wallpaperItem,
-                &WallpaperItem::isLoadingChanged,
-                this,
-                [this]() {
-                    if (!isLoading()) {
-                        applet()->updateConstraints(Plasma::Applet::UiReadyConstraint);
-                    }
-                },
-                Qt::SingleShotConnection);
-        } else {
-            applet()->updateConstraints(Plasma::Applet::UiReadyConstraint);
-        }
-
-        // set anchors
-        QQmlExpression expr(qmlContext(m_wallpaperItem), m_wallpaperItem, QStringLiteral("parent"));
-        QQmlProperty prop(m_wallpaperItem, QStringLiteral("anchors.fill"));
-        prop.write(expr.evaluate());
-    } else {
-        applet()->updateConstraints(Plasma::Applet::UiReadyConstraint);
-    }
-    m_containment->setProperty("wallpaperGraphicsObject", QVariant::fromValue(m_wallpaperItem));
-    delete oldWallpaper;
-
-    Q_EMIT wallpaperItemChanged();
 }
 
 // PROTECTED--------------------
@@ -1051,7 +1016,7 @@ void ContainmentItem::addContainmentActions(QMenu *desktopMenu, QEvent *event)
 
 bool ContainmentItem::isLoading() const
 {
-    return m_wallpaperItem && m_wallpaperItem->isLoading();
+    return false;
 }
 
 void ContainmentItem::itemChange(ItemChange change, const ItemChangeData &value)
@@ -1061,24 +1026,7 @@ void ContainmentItem::itemChange(ItemChange change, const ItemChangeData &value)
         PlasmoidItem::itemChange(change, value);
         return;
     }
-    if (change == QQuickItem::ItemSceneChange) {
-        // we have a window: create the representations if needed
-        if (value.window && !m_containment->wallpaperPlugin().isEmpty()) {
-            loadWallpaper();
-        } else if (m_wallpaperItem) {
-            deleteWallpaperItem();
-            Q_EMIT wallpaperItemChanged();
-        }
-    }
-
     PlasmoidItem::itemChange(change, value);
-}
-
-void ContainmentItem::deleteWallpaperItem()
-{
-    m_containment->setProperty("wallpaperGraphicsObject", QVariant());
-    delete m_wallpaperItem; // SENTRY: PLASMA-WORKSPACE-1Y5
-    m_wallpaperItem = nullptr;
 }
 
 #include "moc_containmentitem.cpp"

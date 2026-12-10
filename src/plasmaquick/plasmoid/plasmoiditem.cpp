@@ -25,7 +25,6 @@
 #include <Plasma/PluginLoader>
 
 #include "containmentitem.h"
-#include "wallpaperitem.h"
 
 #include <KConfigPropertyMap>
 
@@ -309,14 +308,8 @@ bool PlasmoidItem::event(QEvent *event)
 
         QList<QAction *> actions = applet()->internalActions();
         actions.append(applet()->contextualActions());
-        // find the wallpaper action if we are a containment
-        ContainmentItem *ci = qobject_cast<ContainmentItem *>(this);
-        if (ci) {
-            WallpaperItem *wi = ci->wallpaperItem();
-            if (wi) {
-                actions << wi->contextualActions();
-            }
-        }
+
+        // TODO we used to handle wallpaper action shortcuts here before, is that still a thing?
 
         // add any actions of the corona
         if (applet()->containment() && applet()->containment()->corona()) {

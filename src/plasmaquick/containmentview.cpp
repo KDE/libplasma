@@ -47,6 +47,7 @@ public:
     QScreen *lastScreen;
     QPointer<Plasma::Containment> containment;
     QPointer<ConfigView> configContainmentView;
+    bool additional = false;
     std::shared_ptr<QQmlEngine> engine;
     std::unique_ptr<QQmlContext> qmlContext;
     std::unique_ptr<QQuickItem> rootObject;
@@ -83,7 +84,7 @@ void ContainmentViewPrivate::setContainment(Plasma::Containment *cont)
         QObject::disconnect(containment, &Plasma::Containment::configureRequested, q, &ContainmentView::showConfigurationInterface);
         QObject::disconnect(containment, SIGNAL(destroyedChanged(bool)), q, SLOT(updateDestroyed(bool)));
 
-        QObject *oldGraphicObject = AppletQuickItem::itemForApplet(containment);
+        QObject *oldGraphicObject = q->containmentItem();
         if (auto item = qobject_cast<QQuickItem *>(oldGraphicObject)) {
             // TODO: delete the item when needed instead of just hiding, but there are quite a lot of cornercases to manage beforehand
             item->setVisible(false);
@@ -128,7 +129,7 @@ void ContainmentViewPrivate::setContainment(Plasma::Containment *cont)
         return;
     }
 
-    QQuickItem *graphicObject = AppletQuickItem::itemForApplet(containment);
+    QQuickItem *graphicObject = q->containmentItem();
 
     if (graphicObject) {
         //         qDebug() << "using as graphic containment" << graphicObject << containment.data();
@@ -249,7 +250,7 @@ void ContainmentView::destroy()
     QWindow::destroy();
 
     // TODO: do we need a version which does not create?
-    QQuickItem *graphicObject = AppletQuickItem::itemForApplet(d->containment);
+    QQuickItem *graphicObject = containmentItem();
     if (auto item = qobject_cast<QQuickItem *>(graphicObject)) {
         item->setVisible(false);
         item->setParentItem(nullptr); // First, remove the item from the view
@@ -270,6 +271,21 @@ void ContainmentView::setContainment(Plasma::Containment *cont)
 Plasma::Containment *ContainmentView::containment() const
 {
     return d->containment;
+}
+
+void ContainmentView::setAdditionalView(bool additional)
+{
+    d->additional = additional;
+}
+
+bool ContainmentView::isAdditionalView() const
+{
+    return d->additional;
+}
+
+QQuickItem *ContainmentView::containmentItem() const
+{
+    return AppletQuickItem::itemForApplet(d->containment, d->additional ? d->q : nullptr);
 }
 
 void ContainmentView::setLocation(Plasma::Types::Location location)

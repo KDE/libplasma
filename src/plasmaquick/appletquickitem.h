@@ -23,6 +23,8 @@
 // We mean it.
 //
 
+class QWindow;
+
 namespace Plasma
 {
 class Applet;
@@ -168,6 +170,21 @@ public:
 
     static bool hasItemForApplet(Plasma::Applet *applet);
     static AppletQuickItem *itemForApplet(Plasma::Applet *applet);
+
+    /*!
+     * Returns the item of \a applet in \a view, creating it if needed.
+     *
+     * An additional view, which shows a containment that another view already shows
+     * (like a panel shown on all screens), has items of its own for the containment and its
+     * applets; they are deleted with the view. With a null \a view, this is the applet's own
+     * item, the same as itemForApplet(applet).
+     */
+    static AppletQuickItem *itemForApplet(Plasma::Applet *applet, QWindow *view);
+
+    /*!
+     * Returns the additional view this item belongs to, or null for the applet's own item.
+     */
+    QWindow *view() const;
 
 Q_SIGNALS:
     // Property signals

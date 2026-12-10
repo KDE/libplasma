@@ -85,7 +85,9 @@ public:
 
     AppletQuickItem *q;
 
-    static QHash<Plasma::Applet *, AppletQuickItem *> s_itemsForApplet;
+    // Every item of an applet: its own one (null view) and the ones of additional views
+    static QMultiHash<Plasma::Applet *, AppletQuickItem *> s_itemsForApplet;
+    static AppletQuickItem *existingItem(Plasma::Applet *applet, QWindow *view);
     static PreloadPolicy s_preloadPolicy;
     int switchWidth;
     int switchHeight;
@@ -105,6 +107,7 @@ public:
     QPointer<QObject> ownLayout;
 
     Plasma::Applet *applet = nullptr;
+    QPointer<QWindow> view;
 
     KPackage::Package coronaPackage;
 

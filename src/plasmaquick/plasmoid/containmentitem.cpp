@@ -78,7 +78,7 @@ void ContainmentItem::init()
     }
 
     for (auto *applet : m_containment->applets()) {
-        auto appletGraphicObject = AppletQuickItem::itemForApplet(applet);
+        auto appletGraphicObject = AppletQuickItem::itemForApplet(applet, view());
         m_plasmoidItems.append(appletGraphicObject);
         connect(appletGraphicObject, &QObject::destroyed, this, [this, appletGraphicObject]() {
             m_plasmoidItems.removeAll(appletGraphicObject);
@@ -132,7 +132,7 @@ PlasmaQuick::AppletQuickItem *ContainmentItem::itemFor(Plasma::Applet *applet) c
         return nullptr;
     }
     if (applet->containment() == m_containment) {
-        return AppletQuickItem::itemForApplet(applet);
+        return AppletQuickItem::itemForApplet(applet, view());
     } else {
         return nullptr;
     }
@@ -149,7 +149,7 @@ void ContainmentItem::setAppletArgs(Plasma::Applet *applet, const QString &mimet
         return;
     }
 
-    PlasmoidItem *plasmoidItem = qobject_cast<PlasmoidItem *>(AppletQuickItem::itemForApplet(applet));
+    PlasmoidItem *plasmoidItem = qobject_cast<PlasmoidItem *>(AppletQuickItem::itemForApplet(applet, view()));
 
     if (plasmoidItem) {
         Q_EMIT plasmoidItem->externalData(mimetype, data);
@@ -159,9 +159,11 @@ void ContainmentItem::setAppletArgs(Plasma::Applet *applet, const QString &mimet
 QObject *ContainmentItem::containmentItemAt(int x, int y)
 {
     QObject *desktop = nullptr;
-    const auto lst = m_containment->corona()->containments();
-    for (Plasma::Containment *c : lst) {
-        ContainmentItem *contInterface = qobject_cast<ContainmentItem *>(AppletQuickItem::itemForApplet(c));
+    // A containment shown in more than one view has an item in each
+    const auto &items = PlasmaQuick::AppletQuickItemPrivate::s_itemsForApplet;
+    for (auto it = items.cbegin(); it != items.cend(); ++it) {
+        auto *c = qobject_cast<Plasma::Containment *>(it.key());
+        ContainmentItem *contInterface = qobject_cast<ContainmentItem *>(it.value());
 
         if (contInterface && contInterface->isVisible()) {
             QWindow *w = contInterface->window();
@@ -182,7 +184,7 @@ QObject *ContainmentItem::containmentItemAt(int x, int y)
 
 QPointF ContainmentItem::mapFromApplet(Plasma::Applet *applet, int x, int y)
 {
-    PlasmoidItem *appletItem = qobject_cast<PlasmoidItem *>(AppletQuickItem::itemForApplet(applet));
+    PlasmoidItem *appletItem = qobject_cast<PlasmoidItem *>(AppletQuickItem::itemForApplet(applet, view()));
     if (!appletItem || !appletItem->window() || !window()) {
         return QPointF();
     }
@@ -196,7 +198,7 @@ QPointF ContainmentItem::mapFromApplet(Plasma::Applet *applet, int x, int y)
 
 QPointF ContainmentItem::mapToApplet(Plasma::Applet *applet, int x, int y)
 {
-    PlasmoidItem *appletItem = qobject_cast<PlasmoidItem *>(AppletQuickItem::itemForApplet(applet));
+    PlasmoidItem *appletItem = qobject_cast<PlasmoidItem *>(AppletQuickItem::itemForApplet(applet, view()));
     if (!appletItem || !appletItem->window() || !window()) {
         return QPointF();
     }
@@ -687,7 +689,7 @@ void ContainmentItem::appletAddedForward(Plasma::Applet *applet, const QRectF &g
     if (!applet) {
         return;
     }
-    PlasmoidItem *appletGraphicObject = qobject_cast<PlasmoidItem *>(AppletQuickItem::itemForApplet(applet));
+    PlasmoidItem *appletGraphicObject = qobject_cast<PlasmoidItem *>(AppletQuickItem::itemForApplet(applet, view()));
     m_plasmoidItems.append(appletGraphicObject);
     connect(appletGraphicObject, &QObject::destroyed, this, [this, appletGraphicObject]() {
         m_plasmoidItems.removeAll(appletGraphicObject);
@@ -716,10 +718,7 @@ void ContainmentItem::appletAddedForward(Plasma::Applet *applet, const QRectF &g
 
 void ContainmentItem::appletRemovedForward(Plasma::Applet *applet)
 {
-    if (!AppletQuickItem::hasItemForApplet(applet)) {
-        return;
-    }
-    PlasmoidItem *appletGraphicObject = qobject_cast<PlasmoidItem *>(AppletQuickItem::itemForApplet(applet));
+    PlasmoidItem *appletGraphicObject = qobject_cast<PlasmoidItem *>(PlasmaQuick::AppletQuickItemPrivate::existingItem(applet, view()));
     if (appletGraphicObject) {
         m_plasmoidItems.removeAll(appletGraphicObject);
         if (appletGraphicObject->parentItem()) {

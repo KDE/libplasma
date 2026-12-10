@@ -27,7 +27,7 @@ using namespace Qt::StringLiterals;
 namespace PlasmaQuick
 {
 
-QHash<Plasma::Applet *, AppletQuickItem *> AppletQuickItemPrivate::s_itemsForApplet = QHash<Plasma::Applet *, AppletQuickItem *>();
+QMultiHash<Plasma::Applet *, AppletQuickItem *> AppletQuickItemPrivate::s_itemsForApplet;
 AppletQuickItemPrivate::PreloadPolicy AppletQuickItemPrivate::s_preloadPolicy = AppletQuickItemPrivate::Uninitialized;
 
 AppletQuickItemPrivate::AppletQuickItemPrivate(AppletQuickItem *item)
@@ -53,6 +53,16 @@ AppletQuickItemPrivate::AppletQuickItemPrivate(AppletQuickItem *item)
 
         qCDebug(LOG_PLASMAQUICK) << "Applet preload policy set to" << s_preloadPolicy;
     }
+}
+
+AppletQuickItem *AppletQuickItemPrivate::existingItem(Plasma::Applet *applet, QWindow *view)
+{
+    for (auto it = s_itemsForApplet.constFind(applet); it != s_itemsForApplet.cend() && it.key() == applet; ++it) {
+        if (it.value()->view() == view) {
+            return it.value();
+        }
+    }
+    return nullptr;
 }
 
 int AppletQuickItemPrivate::preloadWeight() const
@@ -497,7 +507,7 @@ AppletQuickItem::AppletQuickItem(QQuickItem *parent)
 
 AppletQuickItem::~AppletQuickItem()
 {
-    AppletQuickItemPrivate::s_itemsForApplet.remove(d->applet);
+    AppletQuickItemPrivate::s_itemsForApplet.remove(d->applet, this);
 
     // Here the order is important
     delete d->compactRepresentationItem;
@@ -508,18 +518,22 @@ AppletQuickItem::~AppletQuickItem()
 
 bool AppletQuickItem::hasItemForApplet(Plasma::Applet *applet)
 {
-    return AppletQuickItemPrivate::s_itemsForApplet.contains(applet);
+    return AppletQuickItemPrivate::existingItem(applet, nullptr);
 }
 
 AppletQuickItem *AppletQuickItem::itemForApplet(Plasma::Applet *applet)
+{
+    return itemForApplet(applet, nullptr);
+}
+
+AppletQuickItem *AppletQuickItem::itemForApplet(Plasma::Applet *applet, QWindow *view)
 {
     if (!applet) {
         return nullptr;
     }
 
-    auto it = AppletQuickItemPrivate::s_itemsForApplet.constFind(applet);
-    if (it != AppletQuickItemPrivate::s_itemsForApplet.constEnd()) {
-        return it.value();
+    if (AppletQuickItem *item = AppletQuickItemPrivate::existingItem(applet, view)) {
+        return item;
     }
 
     // Don't try to create applet items when the app is closing
@@ -541,6 +555,10 @@ AppletQuickItem *AppletQuickItem::itemForApplet(Plasma::Applet *applet)
     QQmlEngine::setContextForObject(i18nContext, appletContext);
 
     AppletQuickItem *item = qobject_cast<AppletQuickItem *>(component.beginCreate(appletContext));
+    if (item) {
+        // Known before the item initializes, so it follows the right screen from the start
+        item->d->view = view;
+    }
 
     if (pc && pc->isContainment()) {
         item = qobject_cast<ContainmentItem *>(item);
@@ -647,6 +665,7 @@ AppletQuickItem *AppletQuickItem::itemForApplet(Plasma::Applet *applet)
 
         applet->setLaunchErrorMessage(reason);
         if (item) {
+            item->d->view = view;
             item->setProperty("errorInformation", errorData);
         } else {
             // In this case the error message loaded correctly, but was not a PlasmoidItem, bail out
@@ -656,7 +675,7 @@ AppletQuickItem *AppletQuickItem::itemForApplet(Plasma::Applet *applet)
         }
     }
 
-    AppletQuickItemPrivate::s_itemsForApplet[applet] = item;
+    AppletQuickItemPrivate::s_itemsForApplet.insert(applet, item);
     component.completeCreate();
 
     // A normal applet has UI ready as soon as is loaded, a containment, only when also the wallpaper is loaded
@@ -684,17 +703,28 @@ AppletQuickItem *AppletQuickItem::itemForApplet(Plasma::Applet *applet)
         if (thisApplet == applet) {
             // appletDelete can also be emitted by a containment for one of its children
             delete item;
-            AppletQuickItemPrivate::s_itemsForApplet.remove(applet);
         }
     });
 
-    applet->setProperty("_plasmoid", QVariant::fromValue(item));
+    if (view) {
+        QObject::connect(view, &QObject::destroyed, item, [item, applet]() {
+            AppletQuickItemPrivate::s_itemsForApplet.remove(applet, item);
+            item->deleteLater();
+        });
+    } else {
+        applet->setProperty("_plasmoid", QVariant::fromValue(item));
+    }
     return item;
 }
 
 Plasma::Applet *AppletQuickItem::applet() const
 {
     return d->applet;
+}
+
+QWindow *AppletQuickItem::view() const
+{
+    return d->view;
 }
 
 void AppletQuickItem::init()

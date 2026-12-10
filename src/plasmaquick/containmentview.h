@@ -67,6 +67,19 @@ public:
     Plasma::Containment *containment() const;
 
     /*!
+     * Whether this view shows a containment that another view already shows, like a panel
+     * shown on all screens. An additional view has items of its own for the containment and
+     * its applets, which are deleted with the view. Set it before setContainment().
+     **/
+    void setAdditionalView(bool additional);
+    bool isAdditionalView() const;
+
+    /*!
+     * Returns the item of the containment in this view, creating it if needed.
+     **/
+    QQuickItem *containmentItem() const;
+
+    /*!
      * Returns the location of this ContainmentView
      **/
     Plasma::Types::Location location() const;

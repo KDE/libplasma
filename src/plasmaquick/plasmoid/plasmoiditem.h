@@ -184,6 +184,8 @@ protected:
 
 private:
     void destroyedChanged(bool destroyed);
+    // Whether this item opens when the applet is activated, of all the applet's items
+    bool isActivationTarget() const;
 
     // UI-specific members ------------------
 

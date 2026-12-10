@@ -14,6 +14,7 @@
 #include <plasma/plasma_export.h>
 
 class QAction;
+class QScreen;
 
 namespace Plasma
 {
@@ -178,6 +179,15 @@ public:
      * behavior should override this method.
      */
     virtual QRect availableScreenRect(uint id) const;
+
+    /*!
+     * Returns the screen the user is working on, or null if unknown.
+     *
+     * An applet shown on more than one screen, like on a panel shown on all screens,
+     * opens there when it is activated, for example with its keyboard shortcut.
+     * The default implementation returns null.
+     */
+    virtual QScreen *activeScreen() const;
 
     /*!
      * This method is useful in order to retrieve the list of available

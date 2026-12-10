@@ -223,6 +223,11 @@ QRect Corona::availableScreenRect(uint id) const
     return screenGeometry(id);
 }
 
+QScreen *Corona::activeScreen() const
+{
+    return nullptr;
+}
+
 void Corona::loadDefaultLayout()
 {
     // Default implementation does nothing

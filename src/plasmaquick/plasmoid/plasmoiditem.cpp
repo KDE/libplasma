@@ -105,6 +105,10 @@ void PlasmoidItem::init()
     geometryChange(QRectF(), QRectF(x(), y(), width(), height()));
 
     connect(applet, &Plasma::Applet::activated, this, [=, this]() {
+        if (!isActivationTarget()) {
+            return;
+        }
+
         // in case the applet doesn't want to get shrunk on reactivation,
         // we always expand it again (only in order to conform with legacy behaviour)
         bool activate = !(isExpanded() && isActivationTogglesExpanded());
@@ -272,6 +276,26 @@ QRect PlasmoidItem::screenGeometry() const
 PlasmaQuick::AppletQuickItem *PlasmoidItem::containmentItem() const
 {
     return applet() ? PlasmaQuick::AppletQuickItemPrivate::existingItem(applet()->containment(), view()) : nullptr;
+}
+
+bool PlasmoidItem::isActivationTarget() const
+{
+    const QList<PlasmaQuick::AppletQuickItem *> items = PlasmaQuick::AppletQuickItemPrivate::s_itemsForApplet.values(applet());
+    if (items.size() < 2) {
+        return true;
+    }
+
+    // Shown on more than one screen: open on the one the user is working on
+    Plasma::Corona *corona = applet()->containment() ? applet()->containment()->corona() : nullptr;
+    if (QScreen *activeScreen = corona ? corona->activeScreen() : nullptr) {
+        for (PlasmaQuick::AppletQuickItem *item : items) {
+            if (item->isVisible() && item->window() && item->window()->screen() == activeScreen) {
+                return item == this;
+            }
+        }
+    }
+
+    return !view();
 }
 
 QVariantList PlasmoidItem::availableScreenRegion() const

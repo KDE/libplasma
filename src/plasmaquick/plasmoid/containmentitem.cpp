@@ -751,6 +751,7 @@ void ContainmentItem::loadWallpaper()
         m_wallpaperItem->setZ(-1000);
         // Qml seems happier if the parent gets set in this way
         m_wallpaperItem->setProperty("parent", QVariant::fromValue(this));
+        m_wallpaperItem->setVisible(false);
 
         if (isLoading()) {
             connect(

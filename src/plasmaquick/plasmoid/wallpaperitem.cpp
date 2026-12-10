@@ -186,6 +186,42 @@ WallpaperItem *WallpaperItem::loadWallpaper(ContainmentItem *containmentItem)
     return wallpaper;
 }
 
+WallpaperItem *WallpaperItem::createConfiguration(Plasma::Containment *containment, QObject *parent)
+{
+    if (!containment || containment->wallpaperPlugin().isEmpty()) {
+        return nullptr;
+    }
+
+    const QString pluginName = containment->wallpaperPlugin();
+    KPackage::Package pkg = KPackage::PackageLoader::self()->loadPackage(QStringLiteral("Plasma/Wallpaper"));
+    pkg.setPath(pluginName);
+    if (!pkg.isValid()) {
+        qCWarning(LOG_PLASMAQUICK) << "Error loading wallpaper configuration, no valid package loaded";
+        return nullptr;
+    }
+
+    auto wallpaper = new WallpaperItem;
+    wallpaper->setParent(parent);
+    wallpaper->m_wallpaperPlugin = pluginName;
+    wallpaper->m_metadata = pkg.metadata();
+
+    const QString xmlPath = pkg.filePath("config", QStringLiteral("main.xml"));
+    KConfigGroup cfg = containment->config();
+    cfg = KConfigGroup(&cfg, QStringLiteral("Wallpaper"));
+    cfg = KConfigGroup(&cfg, pluginName);
+
+    KConfigLoader *configLoader;
+    if (xmlPath.isEmpty()) {
+        configLoader = new KConfigLoader(cfg, nullptr, wallpaper);
+    } else {
+        QFile file(xmlPath);
+        configLoader = new KConfigLoader(cfg, &file, wallpaper);
+    }
+
+    wallpaper->setConfiguration(new KConfigPropertyMap(configLoader, wallpaper));
+    return wallpaper;
+}
+
 QList<QAction *> WallpaperItem::contextualActions() const
 {
     return m_contextualActions;

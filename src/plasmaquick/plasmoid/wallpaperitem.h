@@ -24,6 +24,11 @@ namespace Plasma
 class Containment;
 }
 
+namespace PlasmaQuick
+{
+class ConfigViewPrivate;
+}
+
 /*!
  * \qmltype WallpaperItem
  * \inqmlmodule org.kde.plasma.plasmoid
@@ -123,6 +128,12 @@ Q_SIGNALS:
     void openUrlRequested(const QUrl &url);
 
 private:
+    /*!
+     * Create a wallpaper object exposing only its configuration for a config dialog.
+     * This does not load or display the wallpaper QML.
+     */
+    static WallpaperItem *createConfiguration(Plasma::Containment *containment, QObject *parent);
+
     static void contextualActions_append(QQmlListProperty<QAction> *prop, QAction *action);
     static qsizetype contextualActions_count(QQmlListProperty<QAction> *prop);
     static QAction *contextualActions_at(QQmlListProperty<QAction> *prop, qsizetype idx);
@@ -138,6 +149,8 @@ private:
     bool m_loading = false;
     std::optional<QColor> m_accentColor;
     std::shared_ptr<QQmlEngine> m_engine;
+
+    friend class PlasmaQuick::ConfigViewPrivate;
 };
 
 #endif

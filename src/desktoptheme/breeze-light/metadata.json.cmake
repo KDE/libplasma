@@ -32,7 +32,7 @@
                 "Name[ka]": "KDE Visual Design Group",
                 "Name[ko]": "KDE 시각 디자인 그룹",
                 "Name[lt]": "KDE vaizdinio dizaino grupė",
-                "Name[lv]": "KDE Vizuālā dizaina grupa",
+                "Name[lv]": "KDE vizuālā dizaina grupa",
                 "Name[nb]": "KDE Visual Design Group",
                 "Name[nl]": "KDE Visuele ontwerpgroep",
                 "Name[nn]": "KDE Visual Design Group",

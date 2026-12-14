@@ -559,10 +559,17 @@ void ContainmentItem::mimeTypeRetrieved(KIO::Job *job, const QString &mimetype)
 
         if (m_containment->containmentType() != Plasma::Containment::Type::Panel
             && m_containment->containmentType() != Plasma::Containment::Type::CustomPanel) {
-            if (m_wallpaperItem && m_wallpaperItem->supportsMimetype(mimetype)) {
-                wallpaperList << m_wallpaperItem->metadata();
-            } else {
-                wallpaperList = WallpaperItem::listWallpaperMetadataForMimetype(mimetype);
+            // If current wallpaper supports type, offer only it, otherwise offer to change to a different one.
+            const auto wallpaperPlugins = WallpaperItem::listWallpaperMetadataForMimetype(mimetype);
+            for (const auto &metaData : wallpaperPlugins) {
+                if (metaData.pluginId() == containment()->wallpaperPlugin()) {
+                    wallpaperList << metaData;
+                    break;
+                }
+            }
+
+            if (wallpaperList.isEmpty()) {
+                wallpaperList << wallpaperPlugins;
             }
         }
 

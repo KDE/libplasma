@@ -203,11 +203,6 @@ QQmlListProperty<QAction> WallpaperItem::qmlContextualActions()
                                      WallpaperItem::contextualActions_removeLast);
 }
 
-bool WallpaperItem::supportsMimetype(const QString &mimetype) const
-{
-    return m_metadata.value(u"X-Plasma-DropMimeTypes", QStringList()).contains(mimetype);
-}
-
 bool WallpaperItem::isLoading() const
 {
     return m_loading;

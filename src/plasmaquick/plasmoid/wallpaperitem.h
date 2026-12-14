@@ -104,8 +104,6 @@ public:
     QML_LIST_PROPERTY_ASSIGN_BEHAVIOR_REPLACE
     QQmlListProperty<QAction> qmlContextualActions();
 
-    bool supportsMimetype(const QString &mimetype) const;
-
     bool isLoading() const;
 
     QColor accentColor() const;

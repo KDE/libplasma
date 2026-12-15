@@ -22,6 +22,9 @@ import "private" as Private
 T.TextField {
     id: control
 
+    property bool visualFocus
+    onVisualFocusChanged: print("TextField::visualFocus is deprecated (since 6.9): It is not part of the Controls API. Use activeFocus + focusReason instead.")
+
     /* It might be preferable to do background width OR content width if we
      * want content to stay within the background rather than expanding the
      * control, but this is maintaining compatibility with the pre-existing

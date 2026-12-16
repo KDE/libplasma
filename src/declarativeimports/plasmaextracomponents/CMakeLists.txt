@@ -23,6 +23,7 @@ ecm_target_qml_sources(plasmaextracomponentsplugin SOURCES
     qml/PlasmoidHeading.qml
     qml/Representation.qml
     qml/SearchField.qml
+    qml/SegmentedControl.qml
     qml/ShadowedLabel.qml
 )
 
@@ -36,6 +37,7 @@ ecm_target_qml_sources(plasmaextracomponentsplugin PATH animations SOURCES
 
 ecm_target_qml_sources(plasmaextracomponentsplugin PRIVATE PATH private SOURCES
     qml/private/BackgroundMetrics.qml
+    qml/private/SegmentedButton.qml
 )
 
 target_link_libraries(plasmaextracomponentsplugin PRIVATE

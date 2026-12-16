@@ -18,3 +18,8 @@ add_test(
     NAME slidertickmarkstest
     COMMAND qmltest -import ${CMAKE_BINARY_DIR}/bin -input "${CMAKE_CURRENT_SOURCE_DIR}/slidertickmarks.qml"
 )
+
+add_test(
+    NAME segmentedcontroltest
+    COMMAND qmltest -import ${CMAKE_BINARY_DIR}/bin -input "${CMAKE_CURRENT_SOURCE_DIR}/segmentedcontrol.qml"
+)

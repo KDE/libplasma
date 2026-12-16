@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-22 20:36+0000\n"
+"POT-Creation-Date: 2026-12-15 11:50+0000\n"
 "PO-Revision-Date: 2024-08-31 12:02+0300\n"
 "Last-Translator: Αντώνης Γέραλης <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-doc@kde.org>\n"
@@ -321,49 +321,49 @@ msgctxt "Error message dialog title"
 msgid "Error Starting Plasma"
 msgstr ""
 
-#: plasmaquick/plasmoid/containmentitem.cpp:574
+#: plasmaquick/plasmoid/containmentitem.cpp:581
 #, kde-format
 msgid "Plasma Package"
 msgstr "Πακέτο Plasma"
 
-#: plasmaquick/plasmoid/containmentitem.cpp:578
+#: plasmaquick/plasmoid/containmentitem.cpp:585
 #, kde-format
 msgid "Install"
 msgstr "Εγκατάσταση"
 
-#: plasmaquick/plasmoid/containmentitem.cpp:589
+#: plasmaquick/plasmoid/containmentitem.cpp:596
 #, kde-format
 msgid "Package Installation Failed"
 msgstr "Αποτυχία εγκατάστασης πακέτου"
 
-#: plasmaquick/plasmoid/containmentitem.cpp:605
+#: plasmaquick/plasmoid/containmentitem.cpp:612
 #, kde-format
 msgid "The package you just dropped is invalid."
 msgstr "Το πακέτο που μόλις ρίξατε είναι άκυρο."
 
-#: plasmaquick/plasmoid/containmentitem.cpp:614
+#: plasmaquick/plasmoid/containmentitem.cpp:621
 #, kde-format
 msgid "Widgets"
 msgstr "Γραφικά συστατικά"
 
-#: plasmaquick/plasmoid/containmentitem.cpp:619
+#: plasmaquick/plasmoid/containmentitem.cpp:626
 #, kde-format
 msgctxt "Add widget"
 msgid "Add %1"
 msgstr "Προσθήκη %1"
 
-#: plasmaquick/plasmoid/containmentitem.cpp:633
+#: plasmaquick/plasmoid/containmentitem.cpp:640
 #, kde-format
 msgctxt "Add icon widget"
 msgid "Add Icon"
 msgstr "Προσθήκη εικονιδίου"
 
-#: plasmaquick/plasmoid/containmentitem.cpp:645
+#: plasmaquick/plasmoid/containmentitem.cpp:652
 #, kde-format
 msgid "Wallpaper"
 msgstr "Ταπετσαρία"
 
-#: plasmaquick/plasmoid/containmentitem.cpp:655
+#: plasmaquick/plasmoid/containmentitem.cpp:662
 #, kde-format
 msgctxt "Set wallpaper"
 msgid "Set %1"

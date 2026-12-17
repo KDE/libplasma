@@ -5,12 +5,14 @@ add_subdirectory(plasmacomponents3)
 # Set up org.kde.plasma.components module
 ecm_add_qml_module(plasmacomponents_plugin URI "org.kde.plasma.components"
     VERSION 3.0
+    CLASS_NAME PlasmaComponentsPlugin
+    OPTIONAL_IMPORTS "org.kde.plasma.components.impl"
+    DEFAULT_IMPORTS "org.kde.plasma.components.impl"
     DEPENDENCIES
         "QtQuick.Controls"
         "org.kde.kirigami"
         "org.kde.ksvg"
         "org.kde.plasma.core"
-        "org.kde.plasma.components.impl"
 )
 target_sources(plasmacomponents_plugin PRIVATE
     plasmacomponentsplugin.cpp

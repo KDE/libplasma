@@ -130,6 +130,13 @@ void AppletQuickItemPrivate::connectLayoutAttached(QObject *item)
     propagateSizeHint("fillHeight");
 
     QObject *newOwnLayout = searchLayoutAttached(q);
+    if (!newOwnLayout) {
+        // Force creation of our Layout attached object.
+        const QQmlProperty ownMinimumWidth(q, QStringLiteral("Layout.minimumWidth"), qmlContext(item));
+        if (ownMinimumWidth.isValid()) {
+            newOwnLayout = searchLayoutAttached(q);
+        }
+    }
 
     // this should never happen, since we ask to create it if doesn't exists
     if (!newOwnLayout) {

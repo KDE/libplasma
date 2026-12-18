@@ -98,8 +98,7 @@ ThemePrivate::ThemePrivate(QObject *parent)
     selectorsUpdateTimer->setSingleShot(true);
     selectorsUpdateTimer->setInterval(600);
     QObject::connect(selectorsUpdateTimer, &QTimer::timeout, this, [this]() {
-        updateKSvgSelectors();
-        scheduleThemeChangeNotification();
+        updateKSvgSelectorsAndNotify();
     });
 
     updateNotificationTimer = new QTimer(this);
@@ -114,6 +113,10 @@ ThemePrivate::ThemePrivate(QObject *parent)
         }
 
         QObject::connect(s_blurEffectWatcher, &BlurEffectWatcher::effectChanged, selectorsUpdateTimer, qOverload<>(&QTimer::start));
+        QObject::connect(s_blurEffectWatcher, &BlurEffectWatcher::initialCapabilitiesReceived, this, [this]() {
+            updateKSvgSelectorsAndNotify();
+            selectorsUpdateTimer->stop();
+        });
     }
     QCoreApplication::instance()->installEventFilter(this);
 
@@ -149,6 +152,12 @@ KConfigGroup &ThemePrivate::config()
     }
 
     return cfg;
+}
+
+void ThemePrivate::updateKSvgSelectorsAndNotify()
+{
+    updateKSvgSelectors();
+    scheduleThemeChangeNotification();
 }
 
 void ThemePrivate::updateKSvgSelectors()

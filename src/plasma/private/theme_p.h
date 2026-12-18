@@ -50,6 +50,7 @@ public:
 
     QColor color(Theme::ColorRole role, Kirigami::Platform::PlatformTheme::ColorSet group) const;
 
+    void updateKSvgSelectorsAndNotify();
     void updateKSvgSelectors();
 
 public Q_SLOTS:

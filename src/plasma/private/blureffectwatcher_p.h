@@ -26,6 +26,7 @@ public:
 protected:
 Q_SIGNALS:
     void effectChanged(bool on);
+    void initialCapabilitiesReceived();
 
 private:
     std::unique_ptr<BackgroundEffectManager> m_backgroundEffectManager;

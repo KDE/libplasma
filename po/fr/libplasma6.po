@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasmapkg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-15 11:50+0000\n"
+"POT-Creation-Date: 2026-12-17 19:55+0000\n"
 "PO-Revision-Date: 2026-11-11 09:56+0100\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -222,22 +222,22 @@ msgstr "Paramètre de l'activité"
 msgid "Add or Manage Widgets…"
 msgstr "Ajouter ou gérer des composants graphiques…"
 
-#: plasmaquick/appletquickitem.cpp:548
+#: plasmaquick/appletquickitem.cpp:555
 #, kde-format
 msgid "The root item of %1 must be of type ContainmentItem"
 msgstr "L'élément racine de %1doit être de type « ContaimentItem »."
 
-#: plasmaquick/appletquickitem.cpp:553
+#: plasmaquick/appletquickitem.cpp:560
 #, kde-format
 msgid "The root item of %1 must be of type PlasmoidItem"
 msgstr "L'élément racine de %1doit être de type « PlasmoidItem »"
 
-#: plasmaquick/appletquickitem.cpp:561
+#: plasmaquick/appletquickitem.cpp:568
 #, kde-format
 msgid "Unknown Applet"
 msgstr "Applet inconnue"
 
-#: plasmaquick/appletquickitem.cpp:575
+#: plasmaquick/appletquickitem.cpp:582
 #, kde-format
 msgid ""
 "This widget was written for an unknown older version of Plasma and is not "
@@ -248,13 +248,13 @@ msgstr ""
 "Plasma. Il est incompatible avec la version %1 de Plasma. Veuillez contacter "
 "l'auteur du composant graphique pour une version à jour."
 
-#: plasmaquick/appletquickitem.cpp:578 plasmaquick/appletquickitem.cpp:585
-#: plasmaquick/appletquickitem.cpp:591
+#: plasmaquick/appletquickitem.cpp:585 plasmaquick/appletquickitem.cpp:592
+#: plasmaquick/appletquickitem.cpp:598
 #, kde-format
 msgid "%1 is not compatible with Plasma %2"
 msgstr "%1 est non compatible avec Plasma %2."
 
-#: plasmaquick/appletquickitem.cpp:582
+#: plasmaquick/appletquickitem.cpp:589
 #, kde-format
 msgid ""
 "This widget was written for Plasma %1 and is not compatible with Plasma %2. "
@@ -264,7 +264,7 @@ msgstr ""
 "Plasma %2. Veuillez contacter l'auteur du composant graphique pour une "
 "version à jour."
 
-#: plasmaquick/appletquickitem.cpp:588
+#: plasmaquick/appletquickitem.cpp:595
 #, kde-format
 msgid ""
 "This widget was written for Plasma %1 and is not compatible with Plasma %2. "
@@ -274,22 +274,22 @@ msgstr ""
 "Plasma %2. Veuillez mettre à jour Plasma pour pouvoir utiliser ce composant "
 "graphique."
 
-#: plasmaquick/appletquickitem.cpp:597 plasmaquick/appletquickitem.cpp:620
+#: plasmaquick/appletquickitem.cpp:604 plasmaquick/appletquickitem.cpp:627
 #, kde-format
 msgid "Sorry! There was an error loading %1."
 msgstr "Désolé ! Une erreur est survenue durant le chargement de %1."
 
-#: plasmaquick/appletquickitem.cpp:614
+#: plasmaquick/appletquickitem.cpp:621
 #, kde-format
 msgid "Error loading QML file: %1 %2"
 msgstr "Erreur du chargement du fichier « QML » : %1 %2"
 
-#: plasmaquick/appletquickitem.cpp:618
+#: plasmaquick/appletquickitem.cpp:625
 #, kde-format
 msgid "Error loading Applet: package %1 does not exist."
 msgstr "Erreur du chargement de l'applet : le paquet %1 n'existe pas."
 
-#: plasmaquick/appletquickitem.cpp:623
+#: plasmaquick/appletquickitem.cpp:630
 #, kde-format
 msgctxt "@info"
 msgid ""

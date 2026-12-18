@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fc57ad16a28d02dea100ceb1c60de14e\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-15 11:50+0000\n"
+"POT-Creation-Date: 2026-12-17 19:55+0000\n"
 "PO-Revision-Date: 2024-11-09 05:04\n"
 "Last-Translator: Zmicier <zmicerturok@gmail.com>\n"
 "Language-Team: Belarusian\n"
@@ -217,22 +217,22 @@ msgstr "Налады пакояў"
 msgid "Add or Manage Widgets…"
 msgstr "Дадаванне або кіраванне віджэтамі…"
 
-#: plasmaquick/appletquickitem.cpp:548
+#: plasmaquick/appletquickitem.cpp:555
 #, kde-format
 msgid "The root item of %1 must be of type ContainmentItem"
 msgstr "Каранёвы элемент %1 мусіць мець тып \"containmentItem\""
 
-#: plasmaquick/appletquickitem.cpp:553
+#: plasmaquick/appletquickitem.cpp:560
 #, kde-format
 msgid "The root item of %1 must be of type PlasmoidItem"
 msgstr "Каранёвы элемент %1 мусіць мець тып \"plasmoidItem\""
 
-#: plasmaquick/appletquickitem.cpp:561
+#: plasmaquick/appletquickitem.cpp:568
 #, kde-format
 msgid "Unknown Applet"
 msgstr "Невядомы аплет"
 
-#: plasmaquick/appletquickitem.cpp:575
+#: plasmaquick/appletquickitem.cpp:582
 #, fuzzy, kde-format
 #| msgid ""
 #| "This Widget was written for an unknown older version of Plasma and is not "
@@ -247,13 +247,13 @@ msgstr ""
 "несумяшчальны з Plasma %1. Каб атрымаць абноўленую версію, звяжыцеся з "
 "аўтарам віджэта."
 
-#: plasmaquick/appletquickitem.cpp:578 plasmaquick/appletquickitem.cpp:585
-#: plasmaquick/appletquickitem.cpp:591
+#: plasmaquick/appletquickitem.cpp:585 plasmaquick/appletquickitem.cpp:592
+#: plasmaquick/appletquickitem.cpp:598
 #, kde-format
 msgid "%1 is not compatible with Plasma %2"
 msgstr "%1 не сумяшчаецца з Plasma %2"
 
-#: plasmaquick/appletquickitem.cpp:582
+#: plasmaquick/appletquickitem.cpp:589
 #, fuzzy, kde-format
 #| msgid ""
 #| "This Widget was written for Plasma %1 and is not compatible with Plasma "
@@ -265,7 +265,7 @@ msgstr ""
 "Гэты віджэт быў створаны для Plasma %1, ён несумяшчальны з Plasma %2. Каб "
 "атрымаць абноўленую версію, звяжыцеся з аўтарам віджэта."
 
-#: plasmaquick/appletquickitem.cpp:588
+#: plasmaquick/appletquickitem.cpp:595
 #, fuzzy, kde-format
 #| msgid ""
 #| "This Widget was written for Plasma %1 and is not compatible with Plasma "
@@ -277,22 +277,22 @@ msgstr ""
 "Гэты віджэт быў створаны для Plasma %1, ён несумяшчальны з Plasma %2. Каб "
 "карыстацца віджэтам, абнавіце Plasma."
 
-#: plasmaquick/appletquickitem.cpp:597 plasmaquick/appletquickitem.cpp:620
+#: plasmaquick/appletquickitem.cpp:604 plasmaquick/appletquickitem.cpp:627
 #, kde-format
 msgid "Sorry! There was an error loading %1."
 msgstr "Выбачайце! Не ўдалося загрузіць %1."
 
-#: plasmaquick/appletquickitem.cpp:614
+#: plasmaquick/appletquickitem.cpp:621
 #, kde-format
 msgid "Error loading QML file: %1 %2"
 msgstr "Не ўдалося загрузіць файл QML: %1 %2"
 
-#: plasmaquick/appletquickitem.cpp:618
+#: plasmaquick/appletquickitem.cpp:625
 #, kde-format
 msgid "Error loading Applet: package %1 does not exist."
 msgstr "Не ўдалося загрузіць аплет: пакет %1 не існуе."
 
-#: plasmaquick/appletquickitem.cpp:623
+#: plasmaquick/appletquickitem.cpp:630
 #, fuzzy, kde-format
 #| msgid "Error loading Applet: package %1 does not exist."
 msgctxt "@info"

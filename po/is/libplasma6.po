@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libplasma\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-15 11:50+0000\n"
+"POT-Creation-Date: 2026-12-17 19:55+0000\n"
 "PO-Revision-Date: 2026-11-25 16:49+0000\n"
 "Last-Translator: Sveinn í Felli <sv1@fellsnet.is>\n"
 "Language-Team: Icelandic\n"
@@ -208,22 +208,22 @@ msgstr "Athafnastillingar"
 msgid "Add or Manage Widgets…"
 msgstr "Bæta við eða sýsla með viðmótshluta…"
 
-#: plasmaquick/appletquickitem.cpp:548
+#: plasmaquick/appletquickitem.cpp:555
 #, kde-format
 msgid "The root item of %1 must be of type ContainmentItem"
 msgstr "Rótaratriðið %1 verður að vera af gerðinni ContainmentItem"
 
-#: plasmaquick/appletquickitem.cpp:553
+#: plasmaquick/appletquickitem.cpp:560
 #, kde-format
 msgid "The root item of %1 must be of type PlasmoidItem"
 msgstr "Rótaratriðið %1 verður að vera af gerðinni PlasmoidItem"
 
-#: plasmaquick/appletquickitem.cpp:561
+#: plasmaquick/appletquickitem.cpp:568
 #, kde-format
 msgid "Unknown Applet"
 msgstr "Óþekkt smáforrit"
 
-#: plasmaquick/appletquickitem.cpp:575
+#: plasmaquick/appletquickitem.cpp:582
 #, kde-format
 msgid ""
 "This widget was written for an unknown older version of Plasma and is not "
@@ -233,13 +233,13 @@ msgstr ""
 "Þessi græja var gerð fyrir óþekkta eldri útgáfu af Plasma og virkar ekki í "
 "Plasma %1. Hafðu samband við höfund græjunnar til að fá uppfærða útgáfu."
 
-#: plasmaquick/appletquickitem.cpp:578 plasmaquick/appletquickitem.cpp:585
-#: plasmaquick/appletquickitem.cpp:591
+#: plasmaquick/appletquickitem.cpp:585 plasmaquick/appletquickitem.cpp:592
+#: plasmaquick/appletquickitem.cpp:598
 #, kde-format
 msgid "%1 is not compatible with Plasma %2"
 msgstr "%1 er ekki samhæfð við Plasma %2"
 
-#: plasmaquick/appletquickitem.cpp:582
+#: plasmaquick/appletquickitem.cpp:589
 #, kde-format
 msgid ""
 "This widget was written for Plasma %1 and is not compatible with Plasma %2. "
@@ -248,7 +248,7 @@ msgstr ""
 "Þessi græja var gerð fyrir %1 og virkar ekki í Plasma %2. Hafðu samband við "
 "höfund græjunnar til að fá uppfærða útgáfu."
 
-#: plasmaquick/appletquickitem.cpp:588
+#: plasmaquick/appletquickitem.cpp:595
 #, kde-format
 msgid ""
 "This widget was written for Plasma %1 and is not compatible with Plasma %2. "
@@ -257,22 +257,22 @@ msgstr ""
 "Þessi græja var gerð fyrir Plasma %1 og virkar ekki í Plasma %2. Uppfærðu "
 "Plasma til að geta notað græjuna."
 
-#: plasmaquick/appletquickitem.cpp:597 plasmaquick/appletquickitem.cpp:620
+#: plasmaquick/appletquickitem.cpp:604 plasmaquick/appletquickitem.cpp:627
 #, kde-format
 msgid "Sorry! There was an error loading %1."
 msgstr "Því miður kom upp villa við að hlaða inn %1."
 
-#: plasmaquick/appletquickitem.cpp:614
+#: plasmaquick/appletquickitem.cpp:621
 #, kde-format
 msgid "Error loading QML file: %1 %2"
 msgstr "Villa við að hlaða inn QML-skrá: %1 %2"
 
-#: plasmaquick/appletquickitem.cpp:618
+#: plasmaquick/appletquickitem.cpp:625
 #, kde-format
 msgid "Error loading Applet: package %1 does not exist."
 msgstr "Villa við að hlaða inn smáforriti: pakkinn %1 er ekki til."
 
-#: plasmaquick/appletquickitem.cpp:623
+#: plasmaquick/appletquickitem.cpp:630
 #, kde-format
 msgctxt "@info"
 msgid ""

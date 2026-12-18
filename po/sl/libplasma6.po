@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-framework\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-15 11:50+0000\n"
+"POT-Creation-Date: 2026-12-17 19:55+0000\n"
 "PO-Revision-Date: 2026-11-10 07:24+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: LUGOS\n"
@@ -213,22 +213,22 @@ msgstr "Nastavitve dejavnosti"
 msgid "Add or Manage Widgets…"
 msgstr "Dodaj ali upravljaj gradnike…"
 
-#: plasmaquick/appletquickitem.cpp:548
+#: plasmaquick/appletquickitem.cpp:555
 #, kde-format
 msgid "The root item of %1 must be of type ContainmentItem"
 msgstr "Korenska postavka %1 mora biti zvrsti ContainmentItem"
 
-#: plasmaquick/appletquickitem.cpp:553
+#: plasmaquick/appletquickitem.cpp:560
 #, kde-format
 msgid "The root item of %1 must be of type PlasmoidItem"
 msgstr "Korenska postavka %1 mora biti zvrsti ContaimentItem"
 
-#: plasmaquick/appletquickitem.cpp:561
+#: plasmaquick/appletquickitem.cpp:568
 #, kde-format
 msgid "Unknown Applet"
 msgstr "Neznan applet"
 
-#: plasmaquick/appletquickitem.cpp:575
+#: plasmaquick/appletquickitem.cpp:582
 #, kde-format
 msgid ""
 "This widget was written for an unknown older version of Plasma and is not "
@@ -239,13 +239,13 @@ msgstr ""
 "združljiv s Plasmo %1. Obrnite se na avtorja pripomočka za posodobljeno "
 "različico."
 
-#: plasmaquick/appletquickitem.cpp:578 plasmaquick/appletquickitem.cpp:585
-#: plasmaquick/appletquickitem.cpp:591
+#: plasmaquick/appletquickitem.cpp:585 plasmaquick/appletquickitem.cpp:592
+#: plasmaquick/appletquickitem.cpp:598
 #, kde-format
 msgid "%1 is not compatible with Plasma %2"
 msgstr "%1 ni združljiv s Plasmo %2"
 
-#: plasmaquick/appletquickitem.cpp:582
+#: plasmaquick/appletquickitem.cpp:589
 #, kde-format
 msgid ""
 "This widget was written for Plasma %1 and is not compatible with Plasma %2. "
@@ -254,7 +254,7 @@ msgstr ""
 "Ta gradnik je bil napisan za Plasmo %1 in ni združljiv s Plasmo %2. Obrnite "
 "se na avtorja pripomočka za posodobljeno različico."
 
-#: plasmaquick/appletquickitem.cpp:588
+#: plasmaquick/appletquickitem.cpp:595
 #, kde-format
 msgid ""
 "This widget was written for Plasma %1 and is not compatible with Plasma %2. "
@@ -263,22 +263,22 @@ msgstr ""
 "Ta gradnik je bil napisan za Plasmo %1 in ni združljiv s Plasmo %2. "
 "Posodobite Plasmo, če želite uporabljati ta gradnik."
 
-#: plasmaquick/appletquickitem.cpp:597 plasmaquick/appletquickitem.cpp:620
+#: plasmaquick/appletquickitem.cpp:604 plasmaquick/appletquickitem.cpp:627
 #, kde-format
 msgid "Sorry! There was an error loading %1."
 msgstr "Oprostite! Prišlo je do napake pri nalaganju %1."
 
-#: plasmaquick/appletquickitem.cpp:614
+#: plasmaquick/appletquickitem.cpp:621
 #, kde-format
 msgid "Error loading QML file: %1 %2"
 msgstr "Napaka pri nalaganju datoteke QML: %1 %2"
 
-#: plasmaquick/appletquickitem.cpp:618
+#: plasmaquick/appletquickitem.cpp:625
 #, kde-format
 msgid "Error loading Applet: package %1 does not exist."
 msgstr "Napaka med nalaganjem apleta: paket %1 ne obstaja."
 
-#: plasmaquick/appletquickitem.cpp:623
+#: plasmaquick/appletquickitem.cpp:630
 #, kde-format
 msgctxt "@info"
 msgid ""

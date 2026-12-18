@@ -39,12 +39,20 @@ public:
     {
         m_supportsBlur = flags & capability_blur;
         Q_EMIT capabilitiesChanged();
+        if (!m_initialCapabilitiesReceived) {
+            m_initialCapabilitiesReceived = true;
+            Q_EMIT initialCapabilitiesReceived();
+        }
     }
 
     bool m_supportsBlur = false;
 
 Q_SIGNALS:
     void capabilitiesChanged();
+    void initialCapabilitiesReceived();
+
+private:
+    bool m_initialCapabilitiesReceived = false;
 };
 
 BlurEffectWatcher::BlurEffectWatcher(QObject *parent)
@@ -60,6 +68,7 @@ BlurEffectWatcher::BlurEffectWatcher(QObject *parent)
             m_effectActive = m_backgroundEffectManager->m_supportsBlur;
             Q_EMIT effectChanged(m_effectActive);
         });
+        connect(m_backgroundEffectManager.get(), &BackgroundEffectManager::initialCapabilitiesReceived, this, &BlurEffectWatcher::initialCapabilitiesReceived);
         m_effectActive = m_backgroundEffectManager->m_supportsBlur;
     }
 }

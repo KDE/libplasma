@@ -52,6 +52,7 @@
                 "Name[ta]": "ஆக்‌ஸிஜன் திட்டப்பணி",
                 "Name[tr]": "Oksijen Projesi",
                 "Name[uk]": "Проєкт Oxygen",
+                "Name[uz]": "Oxygen loyihasi",
                 "Name[vi]": "Dự án Oxygen",
                 "Name[zh_CN]": "Oxygen 轻氧项目",
                 "Name[zh_TW]": "Oxygen 專案"
@@ -107,6 +108,7 @@
         "Description[ta]": "ஆக்ஸிஜன் பாணியிலுள்ள தோற்றத்திட்டம்",
         "Description[tr]": "Oksijen tarzında yapılmış tema",
         "Description[uk]": "Тема в стилі Oxygen",
+        "Description[uz]": "Oxygen uslubida yaratilgan mavzu",
         "Description[vi]": "Chủ đề được tạo với kiểu cách Oxygen",
         "Description[zh_CN]": "Oxygen 轻氧风格的主题",
         "Description[zh_TW]": "以 Oxygen 風格所做的主題",
@@ -164,6 +166,7 @@
         "Name[tr]": "Oksijen",
         "Name[ug]": "ئوكسىگېن",
         "Name[uk]": "Oxygen",
+        "Name[uz]": "Oxygen",
         "Name[vi]": "Oxygen",
         "Name[zh_CN]": "Oxygen 轻氧",
         "Name[zh_TW]": "Oxygen",

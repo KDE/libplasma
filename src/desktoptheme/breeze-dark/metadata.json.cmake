@@ -53,6 +53,7 @@
                 "Name[tr]": "KDE Görsel Tasarım Grubu",
                 "Name[ug]": "KDE كۆرۈنۈشچان لايىھە گۇرۇپپىسى",
                 "Name[uk]": "Група з візуального дизайну KDE",
+                "Name[uz]": "KDE Vizual Dizayn Guruhi",
                 "Name[vi]": "Đội Thiết kế Trực quan KDE",
                 "Name[zh_CN]": "KDE 视觉设计团队",
                 "Name[zh_TW]": "KDE VDG 視覺設計組"
@@ -110,6 +111,7 @@
         "Description[tr]": "KDE VDG’den Esinti Koyu",
         "Description[ug]": "KDE VDG لايىھەلىگەن مەيىن شامال قاراڭغۇ ئۆرنىكى",
         "Description[uk]": "Темна Breeze, автори — KDE VDG",
+        "Description[uz]": "KDE VDG tomonidan Breeze Dark",
         "Description[vi]": "Breeze Tối, do KDE VDG",
         "Description[zh_CN]": "Breeze 微风深色主题，由 KDE VDG (视觉设计团队) 设计制作",
         "Description[zh_TW]": "由 KDE VDG 設計的 Breeze Dark",
@@ -167,6 +169,7 @@
         "Name[tr]": "Esinti Koyu",
         "Name[ug]": "مەيىن شامال قاراڭغۇ",
         "Name[uk]": "Темна Breeze",
+        "Name[uz]": "Breeze Dark",
         "Name[vi]": "Breeze Tối",
         "Name[zh_CN]": "Breeze 微风深色",
         "Name[zh_TW]": "Breeze Dark",

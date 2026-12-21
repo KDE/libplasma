@@ -183,6 +183,19 @@ void WallpaperItem::resetAccentColor()
     Q_EMIT accentColorChanged();
 }
 
+QColor WallpaperItem::backgroundColor() const
+{
+    return m_backgroundColor;
+}
+
+void WallpaperItem::setBackgroundColor(const QColor &color)
+{
+    if (m_backgroundColor != color) {
+        m_backgroundColor = color;
+        Q_EMIT backgroundColorChanged(color);
+    }
+}
+
 void WallpaperItem::contextualActions_append(QQmlListProperty<QAction> *prop, QAction *action)
 {
     WallpaperItem *w = static_cast<WallpaperItem *>(prop->object);

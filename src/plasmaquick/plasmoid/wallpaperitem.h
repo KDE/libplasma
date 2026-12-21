@@ -72,6 +72,18 @@ class PLASMAQUICK_EXPORT WallpaperItem : public QQuickItem
      */
     Q_PROPERTY(QColor accentColor READ accentColor WRITE setAccentColor NOTIFY accentColorChanged RESET resetAccentColor)
 
+    /*!
+     * \qmlproperty color WallpaperItem::backgroundColor
+     *
+     * The background color behind the wallpaper. It is more efficient to set
+     * this property than to put a Rectangle in the background.
+     *
+     * The default is solid black.
+     *
+     * \since 6.9
+     */
+    Q_PROPERTY(QColor backgroundColor READ backgroundColor WRITE setBackgroundColor NOTIFY backgroundColorChanged)
+
 public:
     explicit WallpaperItem(QQuickItem *parent = nullptr);
     ~WallpaperItem() override;
@@ -108,10 +120,14 @@ public:
     void setAccentColor(const QColor &newColor);
     void resetAccentColor();
 
+    QColor backgroundColor() const;
+    void setBackgroundColor(const QColor &color);
+
 Q_SIGNALS:
     void isLoadingChanged();
     void contextualActionsChanged(const QList<QAction *> &actions);
     void accentColorChanged();
+    void backgroundColorChanged(const QColor &color);
     void configurationChanged();
     void pluginNameChanged();
 
@@ -141,6 +157,7 @@ private:
     QList<QAction *> m_contextualActions;
     bool m_loading = false;
     std::optional<QColor> m_accentColor;
+    QColor m_backgroundColor = Qt::black;
     std::shared_ptr<QQmlEngine> m_engine;
 
     friend class PlasmaQuick::ConfigViewPrivate;

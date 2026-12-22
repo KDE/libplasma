@@ -87,7 +87,6 @@ AppletPopup::AppletPopup()
 
     connect(this, &PlasmaWindow::mainItemChanged, this, &AppletPopup::onMainItemChanged);
     connect(this, &PlasmaWindow::paddingChanged, this, &AppletPopup::updateMaxSize);
-    connect(this, &PlasmaWindow::paddingChanged, this, &AppletPopup::updateSize);
     connect(this, &PlasmaWindow::paddingChanged, this, &AppletPopup::updateMinSize);
 
     connect(this, &PlasmaWindow::screenChanged, this, [this](QScreen *screen) {

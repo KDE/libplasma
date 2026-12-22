@@ -127,12 +127,28 @@ void AppletPopup::setAppletInterface(QQuickItem *appletInterface)
         size.rheight() = config.readEntry("popupHeight", 0);
         if (!size.isEmpty()) {
             m_sizeExplicitlySetFromConfig = true;
-            resize(size.grownBy(padding()));
+            resize(size.grownBy(padding()) + m_extraSize);
             return;
         }
     }
 
     Q_EMIT appletInterfaceChanged();
+}
+
+QSize AppletPopup::extraSize() const
+{
+    return m_extraSize;
+}
+
+void AppletPopup::setExtraSize(QSize newExtraSize)
+{
+    if (m_extraSize == newExtraSize) {
+        return;
+    }
+    QSize nonExtraSize = size() - m_extraSize;
+    m_extraSize = newExtraSize;
+    Q_EMIT extraSizeChanged();
+    resize(nonExtraSize + newExtraSize);
 }
 
 void AppletPopup::hideEvent(QHideEvent *event)
@@ -141,7 +157,7 @@ void AppletPopup::hideEvent(QHideEvent *event)
     if (m_appletInterface) {
         KConfigGroup config = m_appletInterface->applet()->config();
         // save size without margins, so we're robust against theme changes
-        const QSize popupSize = size().shrunkBy(padding());
+        const QSize popupSize = size().shrunkBy(padding()) - m_extraSize;
         config.writeEntry("popupWidth", popupSize.width());
         config.writeEntry("popupHeight", popupSize.height());
         config.sync();
@@ -174,7 +190,7 @@ void AppletPopup::updateMinSize()
     if (!m_layoutChangedProxy) {
         return;
     }
-    setMinimumSize(m_layoutChangedProxy->minimumSize().grownBy(padding()));
+    setMinimumSize(m_layoutChangedProxy->minimumSize().grownBy(padding()) + m_extraSize);
     // SetMinimumsize doesn't work since
     // https://codereview.qt-project.org/c/qt/qtwayland/+/527831
     // which fixes and conforms to the wayland protocol specification.
@@ -194,7 +210,7 @@ void AppletPopup::updateMaxSize()
         maxSize.setWidth(std::min(maxSize.width(), int(std::round(screen()->geometry().width() * 0.95))));
         maxSize.setHeight(std::min(maxSize.height(), int(std::round(screen()->geometry().height() * 0.95))));
     }
-    setMaximumSize(maxSize);
+    setMaximumSize(maxSize + m_extraSize);
     if (!size().isEmpty() && !maxSize.isEmpty()) {
         resize(std::min(size().width(), maxSize.width()), std::min(size().height(), maxSize.height()));
     }

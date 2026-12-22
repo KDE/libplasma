@@ -39,14 +39,27 @@ class PLASMAQUICK_EXPORT AppletPopup : public PopupPlasmaWindow
      */
     Q_PROPERTY(QQuickItem *appletInterface READ appletInterface WRITE setAppletInterface NOTIFY appletInterfaceChanged)
 
+    /*!
+     * \property PlasmaQuick::AppletPopup::extraSize
+     * This property allows setting an extra size that will be applied to the applet
+     * popup beyond the default or user-configured width and height. It is useful in
+     * particular for showing transient user interface elements, such as conditional
+     * separators
+     */
+    Q_PROPERTY(QSize extraSize READ extraSize WRITE setExtraSize NOTIFY extraSizeChanged)
+
 public:
     AppletPopup();
     ~AppletPopup() override;
     QQuickItem *appletInterface() const;
     void setAppletInterface(QQuickItem *appletInterface);
 
+    QSize extraSize() const;
+    void setExtraSize(QSize newExtraSize);
+
 Q_SIGNALS:
     void appletInterfaceChanged();
+    void extraSizeChanged();
 
 protected:
     void hideEvent(QHideEvent *event) override;
@@ -61,6 +74,7 @@ private:
     QPointer<QScreen> m_oldScreen;
     bool m_sizeExplicitlySetFromConfig = false;
     QScopedPointer<LayoutChangedProxy> m_layoutChangedProxy;
+    QSize m_extraSize = QSize(0, 0);
 };
 
 }

@@ -154,19 +154,19 @@ T.Button {
             visible: control.hovered && !control.down && !control.checked
         }
 
-        Rectangle {
+        KSvg.SvgItem {
             // Between unemphasized segments, and within a merged pressed area.
             visible: !control.isLast && (!control.emphasized && !control.nextSegment.emphasized
-                                         || control.pressedLook && control.nextSegment.pressedLook)
+            || control.pressedLook && control.nextSegment.pressedLook)
             // Anchors are mirrored automatically.
             anchors {
                 right: parent.right
                 verticalCenter: parent.verticalCenter
             }
-            width: 1
-            height: parent.height - control.topPadding - control.bottomPadding
-            color: Kirigami.Theme.textColor
-            opacity: 0.2
+            imagePath: "widgets/line"
+            elementId: "vertical-line"
+            implicitWidth: naturalSize.width
+            implicitHeight: parent.height - control.topPadding - control.bottomPadding
         }
     }
 }

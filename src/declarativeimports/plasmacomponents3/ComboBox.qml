@@ -182,6 +182,7 @@ T.ComboBox {
 
             Private.FlatButtonBackground {
                 anchors.fill: parent
+                implicitHeight: Kirigami.Units.gridUnit + topMargin + bottomMargin
 
                 // FIXME: No consideration for control.editable
                 hovered: control.enabled && control.hovered && !control.down
@@ -197,6 +198,7 @@ T.ComboBox {
             KSvg.FrameSvgItem {
                 id: surfaceNormal
                 anchors.fill: parent
+                implicitHeight: Kirigami.Units.gridUnit + topMargin + bottomMargin
 
                 readonly property real leftMargin: margins.left
                 readonly property real topMargin: margins.top

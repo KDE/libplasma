@@ -368,7 +368,7 @@ void QMenuProxy::openRelative()
         parentItem = qobject_cast<QQuickItem *>(parent());
     }
 
-    if (!parentItem) {
+    if (!parentItem || !parentItem->window()) {
         return;
     }
 

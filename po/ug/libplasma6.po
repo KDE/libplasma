@@ -96,7 +96,7 @@ msgstr "%1 نى چىقىرىۋەت"
 #: plasma/containment.cpp:118 plasma/corona.cpp:314 plasma/corona.cpp:435
 #, kde-format
 msgid "Enter Edit Mode"
-msgstr "تەھرىرلەش ھالىتىگە كىرىدۇ"
+msgstr "تەھرىرلەش ھالىتىگە كىر"
 
 #: plasma/containment.cpp:121 plasma/private/applet_p.cpp:103
 #, kde-format
@@ -117,7 +117,7 @@ msgstr "ئەپچە قۇلۇپىنى ئاچ"
 #: plasma/corona.cpp:312
 #, kde-format
 msgid "Exit Edit Mode"
-msgstr "تەھرىرلەش ھالىتىدىن چېكىنىدۇ"
+msgstr "تەھرىرلەش ھالىتىدىن چېكىن"
 
 #: plasma/pluginloader.cpp:55
 #, kde-format

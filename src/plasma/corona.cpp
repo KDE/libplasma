@@ -467,12 +467,7 @@ void CoronaPrivate::updateContainmentImmutability()
 
 void CoronaPrivate::containmentDestroyed(QObject *obj)
 {
-    // we do a static_cast here since it really isn't an Containment by this
-    // point anymore since we are in the qobject dtor. we don't actually
-    // try and do anything with it, we just need the value of the pointer
-    // so this unsafe looking code is actually just fine.
-    Containment *containment = static_cast<Plasma::Containment *>(obj);
-    int index = containments.indexOf(containment);
+    int index = containments.indexOf(obj);
 
     if (index > -1) {
         containments.removeAt(index);

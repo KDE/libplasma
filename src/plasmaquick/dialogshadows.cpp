@@ -26,7 +26,7 @@ public:
     void setupTiles();
     void initTile(const QString &element);
     void updateShadow(QWindow *window, KSvg::FrameSvg::EnabledBorders);
-    void clearShadow(QWindow *window);
+    void clearShadow(QObject *window);
     void updateShadows();
     void windowDestroyed(QObject *deletedObject);
 
@@ -100,10 +100,11 @@ void DialogShadows::setEnabledBorders(QWindow *window, KSvg::FrameSvg::EnabledBo
 
 void DialogShadows::Private::windowDestroyed(QObject *deletedObject)
 {
-    QWindow *window = static_cast<QWindow *>(deletedObject);
+    m_windows.removeIf([deletedObject](std::pair<QWindow *, KSvg::FrameSvg::EnabledBorders> o) {
+        return o.first == deletedObject;
+    });
 
-    m_windows.remove(window);
-    clearShadow(window);
+    clearShadow(deletedObject);
 
     if (m_windows.isEmpty()) {
         clearTiles();
@@ -258,9 +259,16 @@ void DialogShadows::Private::updateShadow(QWindow *window, KSvg::FrameSvg::Enabl
     }
 }
 
-void DialogShadows::Private::clearShadow(QWindow *window)
+void DialogShadows::Private::clearShadow(QObject *window)
 {
-    delete m_shadows.take(window);
+    auto it = std::find_if(m_shadows.begin(), m_shadows.end(), [window](auto o) {
+        return o == window;
+    });
+
+    if (it != m_shadows.end()) {
+        delete it.value();
+        m_shadows.erase(it);
+    }
 }
 
 bool DialogShadows::enabled() const

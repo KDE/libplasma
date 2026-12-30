@@ -169,7 +169,7 @@
         "Name[tr]": "Esinti Açık",
         "Name[ug]": "مەيىن شامال يورۇق",
         "Name[uk]": "Світла Breeze",
-        "Name[uz]": "Yoruğ Breeze (Breeze kun)",
+        "Name[uz]": "Yoruğ Breeze",
         "Name[vi]": "Breeze Sáng",
         "Name[zh_CN]": "Breeze 微风浅色",
         "Name[zh_TW]": "Breeze Light",

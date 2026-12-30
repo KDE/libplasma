@@ -126,7 +126,7 @@ msgid ""
 "\n"
 "%1"
 msgstr ""
-"Bu vidjet Plasmaʼning boşqa versiyasi uçun yiğilgan va qayta yiğilişi kerak. "
+"Bu vidjet Plasmaning boşqa versiyasi uçun yiğilgan va qayta yiğilişi kerak. "
 "Yangilangan versiya uçun vidjet muallifi bilan boğlaning.\n"
 "\n"
 "%1"
@@ -300,7 +300,7 @@ msgstr "%1 ni yuklaşda muammo yuz berdi. Iltimos, örnatilişni tekşiring."
 #, kde-format
 msgctxt "Error message dialog title"
 msgid "Error Starting Plasma"
-msgstr "Plasmaʼni işga tuşirişda xatolik"
+msgstr "Plasmani işga tuşirişda xatolik"
 
 #: plasmaquick/plasmoid/containmentitem.cpp:581
 #, kde-format

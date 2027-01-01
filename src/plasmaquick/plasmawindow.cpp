@@ -132,6 +132,9 @@ static Qt::Edges bordersToEdge(KSvg::FrameSvg::EnabledBorders borders)
 
 void PlasmaWindow::setBorders(Qt::Edges bordersToShow)
 {
+    if (bordersToShow == borders()) {
+        return;
+    }
     d->dialogBackground->setEnabledBorders(edgeToBorder(bordersToShow));
     d->shadows->setEnabledBorders(this, d->dialogBackground->enabledBorders());
     Q_EMIT bordersChanged();
